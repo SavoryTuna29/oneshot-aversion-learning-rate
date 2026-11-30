@@ -1,0 +1,9 @@
+# Reviews
+
+Independent red-team reviews by Claude agents that had not seen the work, and a literature check.
+They are published as received (they review earlier drafts; the paper's §4.5, §5 and §6 say what changed).
+Each reviewer worked on a copy of the package; file paths inside them refer to that copy.
+
+- review1_draft1.md: led to the two control experiments (C1, C2).
+- review2a_draft2_numbers_code.md and review2b_draft2_claims.md: two independent passes on draft 2.
+- literature_check_draft2.md: novelty and citation check.

@@ -1,0 +1,349 @@
+{
+ "arm": "g2dM",
+ "tau": 1.4,
+ "steps": 20000,
+ "seed": 460945944,
+ "eta_cost": 0.000540427888693165,
+ "cost_h": 1,
+ "cfg": {
+  "W": 128,
+  "H": 128,
+  "islands": [
+   {
+    "growth": 0.04,
+    "season_amp": 0.0,
+    "season_T": 1500,
+    "patchy": 0.0,
+    "energy_mult": 1.0,
+    "name": "j2live_g2dM_w0",
+    "map_key": "w0"
+   }
+  ],
+  "energy_per_cell": 1.5,
+  "plant_cap": 1.0,
+  "growth_mult": 0.25,
+  "soil_halfsat": 0.5,
+  "soil_max_draw": 0.5,
+  "corpse_decay": 0.02,
+  "init_agents": 1,
+  "max_agents": 8000,
+  "world_mod": false,
+  "evo_body": false,
+  "innov_mode": "both",
+  "p_innov": 0.0,
+  "p_delete": 0.0,
+  "p_rotate": 0.0,
+  "metab_base": 0.008,
+  "part_cost": 0.0003,
+  "sense_cost": 0.0003,
+  "move_cost": 0.008,
+  "attack_cost": 0.01,
+  "brain_cost": 0.0,
+  "wire_cost": 0.0,
+  "mark_cost": 0.002,
+  "bite": 0.25,
+  "stomach": 4.0,
+  "eff_lo": 0.1,
+  "eff_hi": 0.85,
+  "kill_feed": 0.5,
+  "attack_steep": 4.0,
+  "attack_bias": -1.0,
+  "part_attack": 0.4,
+  "repro_fixed_cost": 0.05,
+  "child_min_body_mult": 1.5,
+  "marker_decay": 0.01,
+  "deposit_amt": 0.2,
+  "build_amt": 0.1,
+  "cache_eff": 0.8,
+  "cache_decay": 0.002,
+  "wall_decay": 0.002,
+  "wall_block": 0.5,
+  "plastic": true,
+  "neuromod": false,
+  "w_clip": 3.0,
+  "mut_w": 0.0,
+  "mut_hebb": 0.0,
+  "mut_traits": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mut_range": 0.0,
+  "mig_interval": 0,
+  "mig_per_island": 1,
+  "check_every": 50,
+  "cons_tol": 1e-08,
+  "adult_age": 20,
+  "persist_logs": 5,
+  "seed": 460945944,
+  "mod_protect": false,
+  "p_tag_mut": 0.0,
+  "juv_grace": 0,
+  "dup_neutral": false,
+  "plast_cost": 0.0,
+  "neutral_shadow": false,
+  "mig_mode": "random",
+  "stephens": true,
+  "st_T": 150,
+  "st_r": 1.0,
+  "st_tox": 1.4,
+  "st_mode": "spatial",
+  "st_block": 32,
+  "st_disperse": true,
+  "st_mask": true,
+  "mut_loci_frac": 1.0,
+  "mut_loci_scale": 5.0,
+  "fog": true,
+  "st_delay": true,
+  "eat_here": true,
+  "io_lastbite": true,
+  "juv_period": 0,
+  "juv_prov": 0.0,
+  "juv_eps": 0.3,
+  "st_balanced": true,
+  "pv_sparse_mut": false,
+  "st_delay_lo": 5,
+  "st_delay_hi": 10,
+  "io_illness": true,
+  "io_pred": false,
+  "valence_k": 32,
+  "valence_wta": 3,
+  "val_decay": 0.0,
+  "val_hunger_g": 0.0,
+  "io_taste": true,
+  "io_efference": true,
+  "rpe_signal": "illness_bin",
+  "rpe_trace": "rw",
+  "rpe_lambda": 0.98,
+  "rpe_tau": 20.0,
+  "rpe_surprise": 0.0,
+  "rezero_units": false,
+  "neuromod_reward": false,
+  "newsense_at": -1,
+  "newsense_slot": 16,
+  "newchan_init": "zero",
+  "ablate": "none",
+  "n_worlds": 1,
+  "worlds_expanded": true,
+  "ladder_groups": [],
+  "apex": 0,
+  "apex_start": 0,
+  "apex_n": 20,
+  "apex_evolve": false,
+  "apex_cost_mult": 0.5,
+  "apex_rotate": 3000,
+  "apex_band": [
+   0.002,
+   0.006
+  ],
+  "leak": "none",
+  "leak_cost": 0.0,
+  "plast_rule": "rpe",
+  "stoich": false,
+  "n_per_cell": 0.06,
+  "q_plant": 0.02,
+  "q_body": 0.1,
+  "n_turnover": 0.0005,
+  "p_ctl_clade": 0.015,
+  "io_illness_bin": true,
+  "eta_hi": 1.0986122886681098,
+  "rw_novel_k": 4.0,
+  "rw_novel_mode": "li",
+  "rw_li_strict": true,
+  "rw_li_decay": 0.02,
+  "rw_li_reset": true,
+  "rw_k_gene": true,
+  "rw_f0_gene": true,
+  "rw_lo": 5,
+  "rw_hi": 10,
+  "marker": true,
+  "mut_mask": [
+   [
+    "traits",
+    [
+     4
+    ],
+    0.1
+   ],
+   [
+    "hebb2",
+    [
+     0,
+     0,
+     5
+    ],
+    0.05
+   ],
+   [
+    "w2i",
+    [
+     0,
+     5
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     2,
+     0,
+     5
+    ],
+    0.5
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     0,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     1,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     2,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     3,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     4,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     5,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     6,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     7,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     8,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     9,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     10,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     11,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     12,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     13,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     14,
+     0
+    ],
+    0.05
+   ],
+   [
+    "hebb2",
+    [
+     3,
+     15,
+     0
+    ],
+    0.05
+   ]
+  ],
+  "eta_cost": 0.000540427888693165,
+  "eta_cost_h": true
+ },
+ "peak_ram_gb": 0.683,
+ "minutes": 6.93,
+ "t_end": 4908,
+ "worlds": 1
+}

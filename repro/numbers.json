@@ -1,0 +1,767 @@
+{
+ "A.n_seeds[S]": 60,
+ "A.dlog_etaH[K0,S]": [
+  0.592,
+  0.583,
+  0.6
+ ],
+ "A.dlog_etaH[K1,S]": [
+  0.383,
+  0.374,
+  0.393
+ ],
+ "A.dlog_etaH[K2,S]": [
+  0.245,
+  0.234,
+  0.256
+ ],
+ "A.dlog_etaH[K4,S]": [
+  0.07,
+  0.057,
+  0.084
+ ],
+ "A.dlog_H[K0,S]": [
+  0.48,
+  0.472,
+  0.489
+ ],
+ "A.dlog_eta[K0,S]": [
+  0.123,
+  0.113,
+  0.133
+ ],
+ "A.dlog_H[K1,S]": [
+  0.362,
+  0.352,
+  0.372
+ ],
+ "A.dlog_eta[K1,S]": [
+  0.038,
+  0.028,
+  0.048
+ ],
+ "A.dlog_H[K2,S]": [
+  0.298,
+  0.287,
+  0.309
+ ],
+ "A.dlog_eta[K2,S]": [
+  -0.035,
+  -0.047,
+  -0.024
+ ],
+ "A.dlog_H[K4,S]": [
+  0.253,
+  0.244,
+  0.262
+ ],
+ "A.dlog_eta[K4,S]": [
+  -0.165,
+  -0.179,
+  -0.151
+ ],
+ "A.rho_neg[S]": "60/60",
+ "A.rho_mean[S]": -0.997,
+ "A.gap_K0-K4[S]": [
+  0.521,
+  0.504,
+  0.537
+ ],
+ "A.gap_K0-K4_pos[S]": "60/60",
+ "A.gap_K0-K1[S]": [
+  0.208,
+  0.196,
+  0.221
+ ],
+ "A.gap_K1-K4[S]": [
+  0.313,
+  0.295,
+  0.331
+ ],
+ "A.H_up_all_K[S]": "60/60 (min over K of seeds with dlog H > 0)",
+ "A.n_seeds[M]": 60,
+ "A.dlog_etaH[K0,M]": [
+  0.394,
+  0.377,
+  0.411
+ ],
+ "A.dlog_etaH[K1,M]": [
+  0.164,
+  0.147,
+  0.182
+ ],
+ "A.dlog_etaH[K2,M]": [
+  0.079,
+  0.056,
+  0.102
+ ],
+ "A.dlog_etaH[K4,M]": [
+  0.005,
+  -0.018,
+  0.027
+ ],
+ "A.dlog_H[K0,M]": [
+  0.4,
+  0.388,
+  0.413
+ ],
+ "A.dlog_eta[K0,M]": [
+  0.008,
+  -0.01,
+  0.026
+ ],
+ "A.dlog_H[K1,M]": [
+  0.271,
+  0.259,
+  0.283
+ ],
+ "A.dlog_eta[K1,M]": [
+  -0.086,
+  -0.106,
+  -0.068
+ ],
+ "A.dlog_H[K2,M]": [
+  0.226,
+  0.21,
+  0.242
+ ],
+ "A.dlog_eta[K2,M]": [
+  -0.125,
+  -0.149,
+  -0.101
+ ],
+ "A.dlog_H[K4,M]": [
+  0.181,
+  0.166,
+  0.195
+ ],
+ "A.dlog_eta[K4,M]": [
+  -0.156,
+  -0.18,
+  -0.134
+ ],
+ "A.rho_neg[M]": "60/60",
+ "A.rho_mean[M]": -0.867,
+ "A.gap_K0-K4[M]": [
+  0.389,
+  0.359,
+  0.42
+ ],
+ "A.gap_K0-K4_pos[M]": "60/60",
+ "A.gap_K0-K1[M]": [
+  0.23,
+  0.202,
+  0.257
+ ],
+ "A.gap_K1-K4[M]": [
+  0.159,
+  0.132,
+  0.188
+ ],
+ "A.H_up_all_K[M]": "60/60 (min over K of seeds with dlog H > 0)",
+ "A.n_seeds[L]": 60,
+ "A.dlog_etaH[K0,L]": [
+  -0.212,
+  -0.232,
+  -0.192
+ ],
+ "A.dlog_etaH[K1,L]": [
+  -0.433,
+  -0.46,
+  -0.407
+ ],
+ "A.dlog_etaH[K2,L]": [
+  -0.35,
+  -0.377,
+  -0.324
+ ],
+ "A.dlog_etaH[K4,L]": [
+  -0.168,
+  -0.2,
+  -0.138
+ ],
+ "A.dlog_H[K0,L]": [
+  -0.073,
+  -0.087,
+  -0.059
+ ],
+ "A.dlog_eta[K0,L]": [
+  -0.114,
+  -0.135,
+  -0.093
+ ],
+ "A.dlog_H[K1,L]": [
+  -0.181,
+  -0.197,
+  -0.164
+ ],
+ "A.dlog_eta[K1,L]": [
+  -0.252,
+  -0.278,
+  -0.226
+ ],
+ "A.dlog_H[K2,L]": [
+  -0.2,
+  -0.218,
+  -0.183
+ ],
+ "A.dlog_eta[K2,L]": [
+  -0.162,
+  -0.188,
+  -0.134
+ ],
+ "A.dlog_H[K4,L]": [
+  -0.175,
+  -0.196,
+  -0.155
+ ],
+ "A.dlog_eta[K4,L]": [
+  -0.03,
+  -0.052,
+  -0.01
+ ],
+ "A.rho_neg[L]": "21/60",
+ "A.rho_mean[L]": 0.137,
+ "A.gap_K0-K4[L]": [
+  -0.044,
+  -0.082,
+  -0.004
+ ],
+ "A.gap_K0-K4_pos[L]": "22/60",
+ "A.gap_K0-K1[L]": [
+  0.221,
+  0.188,
+  0.254
+ ],
+ "A.gap_K1-K4[L]": [
+  -0.265,
+  -0.306,
+  -0.224
+ ],
+ "A.H_up_all_K[L]": "0/60 (min over K of seeds with dlog H > 0)",
+ "A.marker_null": 0.285,
+ "A.K0_above_null[S]": "60/60",
+ "A.K0_above_null[M]": "55/60",
+ "A.K0_above_null[L]": "0/60",
+ "A.class_intel/amd[K0,S]": [
+  0.601,
+  0.585,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K1,S]": [
+  0.385,
+  0.382,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K2,S]": [
+  0.243,
+  0.246,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K4,S]": [
+  0.063,
+  0.076,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K0,M]": [
+  0.402,
+  0.387,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K1,M]": [
+  0.171,
+  0.159,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K2,M]": [
+  0.098,
+  0.065,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K4,M]": [
+  0.016,
+  -0.004,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K0,L]": [
+  -0.22,
+  -0.206,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K1,L]": [
+  -0.424,
+  -0.441,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K2,L]": [
+  -0.345,
+  -0.354,
+  26,
+  34
+ ],
+ "A.class_intel/amd[K4,L]": [
+  -0.148,
+  -0.184,
+  26,
+  34
+ ],
+ "B.dlog_etaH[K0,X]": [
+  0.124,
+  0.073,
+  0.182
+ ],
+ "B.dlog_etaH[K4,X]": [
+  -0.096,
+  -0.138,
+  -0.058
+ ],
+ "B.gap_K0-K4[X]": [
+  0.221,
+  0.146,
+  0.296
+ ],
+ "B.gap_pos[X]": "10/10",
+ "C.amd.means[S]": [
+  0.585,
+  0.362,
+  0.252,
+  0.079
+ ],
+ "C.amd.gap_K0-K4[S]": [
+  0.506,
+  0.478,
+  0.539
+ ],
+ "C.amd.means[M]": [
+  0.4,
+  0.191,
+  0.112,
+  -0.036
+ ],
+ "C.amd.gap_K0-K4[M]": [
+  0.436,
+  0.367,
+  0.508
+ ],
+ "C.amd.means[L]": [
+  -0.195,
+  -0.404,
+  -0.29,
+  -0.209
+ ],
+ "C.amd.gap_K0-K4[L]": [
+  0.013,
+  -0.05,
+  0.079
+ ],
+ "C.intel.means[S]": [
+  0.582,
+  0.387,
+  0.27,
+  0.074
+ ],
+ "C.intel.gap_K0-K4[S]": [
+  0.508,
+  0.474,
+  0.541
+ ],
+ "C.intel.means[M]": [
+  0.367,
+  0.105,
+  0.048,
+  -0.003
+ ],
+ "C.intel.gap_K0-K4[M]": [
+  0.37,
+  0.278,
+  0.454
+ ],
+ "C.intel.means[L]": [
+  -0.161,
+  -0.324,
+  -0.405,
+  -0.301
+ ],
+ "C.intel.gap_K0-K4[L]": [
+  0.141,
+  0.007,
+  0.275
+ ],
+ "D.amd.cost_on.beta": [
+  2.58,
+  1.47,
+  1.01,
+  0.86
+ ],
+ "D.amd.cost_on.K4/K0": 0.33,
+ "D.amd.cost_on.K4_pos": "10/10",
+ "D.amd.cost_on.K0-K4": [
+  1.72,
+  1.243,
+  2.294
+ ],
+ "D.amd.cost_off.beta": [
+  2.62,
+  2.0,
+  1.41,
+  1.16
+ ],
+ "D.amd.cost_off.K4/K0": 0.44,
+ "D.amd.cost_off.K4_pos": "10/10",
+ "D.amd.cost_off.K0-K4": [
+  1.462,
+  0.975,
+  1.947
+ ],
+ "D.intel.cost_on.beta": [
+  2.63,
+  1.64,
+  0.95,
+  0.87
+ ],
+ "D.intel.cost_on.K4/K0": 0.33,
+ "D.intel.cost_on.K4_pos": "5/5",
+ "D.intel.cost_on.K0-K4": [
+  1.764,
+  1.21,
+  2.562
+ ],
+ "D.intel.cost_off.beta": [
+  2.78,
+  1.86,
+  1.58,
+  1.1
+ ],
+ "D.intel.cost_off.K4/K0": 0.39,
+ "D.intel.cost_off.K4_pos": "5/5",
+ "D.intel.cost_off.K0-K4": [
+  1.683,
+  1.063,
+  2.517
+ ],
+ "E.n_seeds": 60,
+ "E.dlog_eta[live]": [
+  -0.138,
+  -0.162,
+  -0.115
+ ],
+ "E.dlog_eta[livesplit]": [
+  -0.1,
+  -0.123,
+  -0.076
+ ],
+ "E.dlog_eta[live_mm]": [
+  -0.045,
+  -0.062,
+  -0.029
+ ],
+ "E.split-live": [
+  0.038,
+  0.003,
+  0.075
+ ],
+ "E.split_relief_frac": 0.28,
+ "E.mm-live": [
+  0.093,
+  0.063,
+  0.124
+ ],
+ "E.mm_relief_frac": 0.67,
+ "E.mm_still_falls": "47/60 seeds with dlog eta < 0",
+ "E.early.split-live_ls(10 seeds)": [
+  0.048,
+  -0.001,
+  0.105
+ ],
+ "E.early.split_relief_frac_ls(10 seeds)": 0.32,
+ "E.early.mm-live_mm(10 seeds)": [
+  0.098,
+  0.051,
+  0.147
+ ],
+ "E.early.batched_dlog_eta[live,split,os,both]": [
+  -0.207,
+  -0.091,
+  -0.157,
+  -0.121
+ ],
+ "E.early.batched_split-live": [
+  0.116,
+  0.012,
+  0.205
+ ],
+ "F.C1.n[S]": 60,
+ "F.C1.dlog_etaH_K4ckn[S]": [
+  -0.155,
+  -0.167,
+  -0.142
+ ],
+ "F.C1a.gap_K0-K4ckn[S]": [
+  0.747,
+  0.733,
+  0.761
+ ],
+ "F.C1b.log_s_K4ckn-log_alpha_K0[S]": [
+  0.387,
+  0.371,
+  0.404
+ ],
+ "F.C1c.costed-uncosted_gap[S]": [
+  0.225,
+  0.208,
+  0.243
+ ],
+ "F.C1.nov_end_K4ckn[S]": [
+  0.527,
+  0.519,
+  0.537
+ ],
+ "F.C1.n[M]": 60,
+ "F.C1.dlog_etaH_K4ckn[M]": [
+  -0.267,
+  -0.287,
+  -0.247
+ ],
+ "F.C1a.gap_K0-K4ckn[M]": [
+  0.66,
+  0.632,
+  0.69
+ ],
+ "F.C1b.log_s_K4ckn-log_alpha_K0[M]": [
+  0.608,
+  0.576,
+  0.639
+ ],
+ "F.C1c.costed-uncosted_gap[M]": [
+  0.271,
+  0.241,
+  0.301
+ ],
+ "F.C1.nov_end_K4ckn[M]": [
+  0.64,
+  0.629,
+  0.651
+ ],
+ "F.C2.n_used/n[S]": "60/60",
+ "F.C2.extinct_K0/K4[S]": "0/0 of 60",
+ "F.C2.reached_gen46_K0[S]": "60/60",
+ "F.C2.dlog_etaH_K0[S]": [
+  0.644,
+  0.635,
+  0.653
+ ],
+ "F.C2.dlog_etaH_K4[S]": [
+  0.085,
+  0.07,
+  0.1
+ ],
+ "F.C2b.gap_K0-K4[S]": [
+  0.559,
+  0.541,
+  0.577
+ ],
+ "F.C2.steps_per_gen_K0_frozen_t_end/46[S]": [
+  155.255,
+  153.585,
+  156.9
+ ],
+ "F.C2.steps_per_gen_K0_reached46[S]": [
+  155.196,
+  153.522,
+  156.844
+ ],
+ "F.C2.n_end_K0[S]": [
+  1598.783,
+  1568.282,
+  1630.5
+ ],
+ "F.C2.used_seeds_reached_gen46[S]": "60/60",
+ "F.C2.n_used/n[M]": "60/60",
+ "F.C2.extinct_K0/K4[M]": "0/0 of 60",
+ "F.C2.reached_gen46_K0[M]": "60/60",
+ "F.C2.dlog_etaH_K0[M]": [
+  0.61,
+  0.582,
+  0.64
+ ],
+ "F.C2.dlog_etaH_K4[M]": [
+  0.136,
+  0.107,
+  0.166
+ ],
+ "F.C2b.gap_K0-K4[M]": [
+  0.474,
+  0.43,
+  0.516
+ ],
+ "F.C2.steps_per_gen_K0_frozen_t_end/46[M]": [
+  130.833,
+  128.869,
+  132.78
+ ],
+ "F.C2.steps_per_gen_K0_reached46[M]": [
+  130.761,
+  128.795,
+  132.701
+ ],
+ "F.C2.n_end_K0[M]": [
+  557.667,
+  528.55,
+  587.534
+ ],
+ "F.C2.used_seeds_reached_gen46[M]": "60/60",
+ "F.C2.n_used/n[L]": "16/60",
+ "F.C2.extinct_K0/K4[L]": "32/13 of 60",
+ "F.C2.reached_gen46_K0[L]": "28/60",
+ "F.C2.dlog_etaH_K0[L]": [
+  0.384,
+  0.235,
+  0.556
+ ],
+ "F.C2.dlog_etaH_K4[L]": [
+  0.437,
+  0.208,
+  0.653
+ ],
+ "F.C2b.gap_K0-K4[L]": [
+  -0.052,
+  -0.322,
+  0.244
+ ],
+ "F.C2.steps_per_gen_K0_frozen_t_end/46[L]": [
+  95.383,
+  87.634,
+  102.852
+ ],
+ "F.C2.steps_per_gen_K0_reached46[L]": [
+  117.211,
+  112.622,
+  121.907
+ ],
+ "F.C2.n_end_K0[L]": [
+  32.75,
+  21.983,
+  44.417
+ ],
+ "F.C2.used_seeds_reached_gen46[L]": "16/16",
+ "F.C2a.spg_rel_diff_L_vs_S_frozen": 0.386,
+ "F.C2a.spg_rel_diff_L_vs_S_reached46": 0.245,
+ "F.orig.steps_per_gen_K0[S]": [
+  151.822,
+  150.135,
+  153.45
+ ],
+ "F.orig.n_end_K0[S]": [
+  1681.817,
+  1648.115,
+  1715.317
+ ],
+ "F.orig.steps_per_gen_K0[M]": [
+  103.05,
+  101.782,
+  104.334
+ ],
+ "F.orig.n_end_K0[M]": [
+  1121.8,
+  1095.867,
+  1147.05
+ ],
+ "F.orig.steps_per_gen_K0[L]": [
+  32.774,
+  32.51,
+  33.045
+ ],
+ "F.orig.n_end_K0[L]": [
+  1588.35,
+  1572.0,
+  1604.785
+ ],
+ "F.C2e.pop_L/pop_S_K0": 0.02,
+ "F.C2a_fallback[dlog_etaH_K0 (pre-registered outcome)].delayM": [
+  -0.02,
+  -0.1,
+  0.06
+ ],
+ "F.C2a_fallback[dlog_etaH_K0 (pre-registered outcome)].delayL": [
+  -0.235,
+  -0.453,
+  -0.004
+ ],
+ "F.C2a_fallback[dlog_etaH_K0 (pre-registered outcome)].log_spg": [
+  0.076,
+  -0.354,
+  0.486
+ ],
+ "F.C2a_fallback[dlog_etaH_K4].delayM": [
+  0.137,
+  0.007,
+  0.25
+ ],
+ "F.C2a_fallback[dlog_etaH_K4].delayL": [
+  0.509,
+  0.118,
+  0.832
+ ],
+ "F.C2a_fallback[dlog_etaH_K4].log_spg": [
+  0.5,
+  -0.253,
+  1.156
+ ],
+ "F.C2a_fallback[gap_K0-K4 (chosen after the miss)].delayM": [
+  -0.158,
+  -0.276,
+  -0.018
+ ],
+ "F.C2a_fallback[gap_K0-K4 (chosen after the miss)].delayL": [
+  -0.744,
+  -1.146,
+  -0.302
+ ],
+ "F.C2a_fallback[gap_K0-K4 (chosen after the miss)].log_spg": [
+  -0.424,
+  -1.101,
+  0.328
+ ],
+ "F.C2a_fallback.log_spg_range[S]": [
+  4.919,
+  5.125
+ ],
+ "F.C2a_fallback.log_spg_range[M]": [
+  4.721,
+  5.024
+ ],
+ "F.C2a_fallback.log_spg_range[L]": [
+  4.542,
+  4.86
+ ],
+ "F.run_minutes_p5/p50/p95": [
+  1.8,
+  7.0,
+  16.0
+ ],
+ "A.strictly_decreasing_over_K[S]": "59/60",
+ "A.strictly_decreasing_over_K[M]": "27/60",
+ "A.strictly_decreasing_over_K[L]": "0/60",
+ "F.orig.spg_ratio_S/L_K0": 4.63,
+ "F.C1.nov_run_mean/within_run_sd[S]": [
+  0.509,
+  0.011
+ ],
+ "A.steps_per_gen_K4/K0[S]": 1.035,
+ "F.C1.nov_run_mean/within_run_sd[M]": [
+  0.604,
+  0.019
+ ],
+ "A.steps_per_gen_K4/K0[M]": 1.112,
+ "F.C2.usable_seeds_total": 136
+}
