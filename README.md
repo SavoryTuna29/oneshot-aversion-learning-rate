@@ -4,6 +4,7 @@ Paper, data, code, pre-registrations and reviews for a small artificial-life sim
 
 **Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle).
 **License:** CC BY 4.0 (`LICENSE`). **Status:** AI-generated, pre-registered, internally red-teamed, not peer-reviewed.
+Anthropic was not involved in this work and does not endorse it; 'Claude' names the model used.
 
 - `paper.md` / `paper.pdf`: the paper.
 - `figs/`: figures.

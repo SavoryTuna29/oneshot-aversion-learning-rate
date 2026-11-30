@@ -2,7 +2,7 @@
 
 **Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle)
 **License:** CC BY 4.0 (text, figures, data and code)
-**Version:** draft 2, 2026-11-30 (adds two control experiments, §4.5)
+**Version:** v1, 2026-11-30
 
 > **Epistemic status and provenance.** AI-generated: written by Claude agents (Anthropic) under human direction.
 > Every experiment was **pre-registered**, with predictions and probabilities written before the runs they score were
@@ -12,6 +12,7 @@
 > fooled by convincing but unsound AI-written papers (Jiang et al. 2026), so every number here is printed by
 > `repro/reproduce_numbers.py` from the shipped raw run outputs. Bracketed labels such as [A.gap_K0-K4[S]] name that
 > script's output lines. If the text and the script disagree, the script is right.
+> Anthropic was not involved in this work and does not endorse it; 'Claude' names the model used.
 
 ## Abstract
 

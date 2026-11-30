@@ -79,5 +79,5 @@ p{margin:.45em 0}ul,ol{margin:.3em 0 .5em 1.2em;padding-left:.6em}li{margin:.12e
 blockquote{margin:.6em 0;padding:.4em .8em;border-left:3px solid #bbb;background:#f7f6f2;font-size:9.5pt}pre{background:#f3f2ee;padding:.5em;font-size:7.5pt;white-space:pre-wrap;word-break:break-all}figure{margin:.6em 0;text-align:center}figure img{max-width:100%}table{border-collapse:collapse;margin:.6em 0;font-size:9.5pt}th,td{border:1px solid #ccc;padding:.25em .5em;text-align:left}th{background:#f3f2ee}
 figure{margin:.8em 0;text-align:center;page-break-inside:avoid}img{max-width:100%}a{color:#1a5fb4;text-decoration:none}
 @page{size:A4;margin:18mm 17mm}"""
-open(out, "w", encoding="utf-8").write(f'<!doctype html><html><head><meta charset="utf-8"><title>One-shot aversion and the evolved learning rate</title><style>{css}</style></head><body>{"".join(o)}</body></html>')
+open(out, "w", encoding="utf-8").write(f'<!doctype html><html><head><meta charset="utf-8"><title>A one-shot aversion term dampens the 46-generation rise of an evolved illness-learning rate in a simulation, at short and medium illness delays</title><style>{css}</style></head><body>{"".join(o)}</body></html>')
 print("wrote", out)
