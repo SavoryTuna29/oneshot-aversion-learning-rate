@@ -1,0 +1,423 @@
+Extract of the job-scheduler log (2026-11-30, local time) for the 200 replication runs on a third CPU class: start
+and finish of each, and each suspend/resume by the machine's memory guard (a suspended run's wall time includes the
+time it was suspended). One run was interrupted by a scheduler restart and adopted by the restarted scheduler.
+Machine names replaced by CPU-class labels. The replication addendum of p1_controls.md was written and its scorer
+hashed at 12:09:32-33 (research notebook; not independently verifiable from this package).
+
+12:09:57 start g0dS_wp0 cpu on cpu3
+12:13:13 adopt g0dS_wp0 cpu running on cpu3
+12:13:19 start g0dM_wp0 cpu on cpu3
+12:14:51 start g4dS_wp0 cpu on cpu3
+12:15:22 done (adopted) g0dS_wp0 on cpu3 2.2 min since adoption
+12:16:23 start g4dM_wp0 cpu on cpu3
+12:16:37 done g0dM_wp0 on cpu3 3.3 min
+12:17:53 start g4dSckn_wp0 cpu on cpu3
+12:19:40 start g4dMckn_wp0 cpu on cpu3
+12:20:25 done g4dM_wp0 on cpu3 4.0 min
+12:20:27 memory guard: suspend g4dMckn_wp0
+12:20:27 memory guard: suspend g4dSckn_wp0
+12:20:41 memory guard: suspend g4dS_wp0
+12:52:24 memory guard: resume g4dS_wp0
+12:53:14 done g4dS_wp0 on cpu3 38.4 min
+13:09:05 memory guard: resume g4dSckn_wp0
+13:09:34 memory guard: suspend g4dSckn_wp0
+15:35:21 memory guard: resume g4dSckn_wp0
+15:36:58 memory guard: resume g4dMckn_wp0
+15:36:58 start g0dScn_wp0 cpu on cpu3
+15:37:10 memory guard: suspend g0dScn_wp0
+15:37:10 memory guard: suspend g4dMckn_wp0
+15:37:23 memory guard: suspend g4dSckn_wp0
+15:47:38 memory guard: resume g4dSckn_wp0
+15:47:50 done g4dSckn_wp0 on cpu3 209.9 min
+15:49:13 memory guard: resume g4dMckn_wp0
+15:50:48 memory guard: resume g0dScn_wp0
+15:50:48 start g4dScn_wp0 cpu on cpu3
+15:51:10 done g4dMckn_wp0 on cpu3 211.5 min
+15:52:24 start g0dMcn_wp0 cpu on cpu3
+15:54:05 start g4dMcn_wp0 cpu on cpu3
+15:54:40 done g0dMcn_wp0 on cpu3 2.3 min
+15:55:47 start g0dS_wp1 cpu on cpu3
+15:56:21 done g0dScn_wp0 on cpu3 19.4 min
+15:57:25 done g4dScn_wp0 on cpu3 6.6 min
+15:57:25 done g4dMcn_wp0 on cpu3 3.3 min
+15:57:28 start g0dM_wp1 cpu on cpu3
+15:59:04 start g4dS_wp1 cpu on cpu3
+16:00:15 done g0dM_wp1 on cpu3 2.8 min
+16:00:40 start g4dM_wp1 cpu on cpu3
+16:01:39 done g0dS_wp1 on cpu3 5.9 min
+16:02:18 start g4dSckn_wp1 cpu on cpu3
+16:03:55 start g4dMckn_wp1 cpu on cpu3
+16:04:05 done g4dM_wp1 on cpu3 3.4 min
+16:05:29 done g4dS_wp1 on cpu3 6.4 min
+16:05:31 start g0dScn_wp1 cpu on cpu3
+16:06:53 done g4dMckn_wp1 on cpu3 3.0 min
+16:07:08 start g4dScn_wp1 cpu on cpu3
+16:08:30 done g4dSckn_wp1 on cpu3 6.2 min
+16:08:45 start g0dMcn_wp1 cpu on cpu3
+16:10:21 done g0dMcn_wp1 on cpu3 1.6 min
+16:10:23 start g4dMcn_wp1 cpu on cpu3
+16:10:45 done g0dScn_wp1 on cpu3 5.2 min
+16:11:54 start g0dS_wp2 cpu on cpu3
+16:13:05 done g4dMcn_wp1 on cpu3 2.7 min
+16:13:29 done g4dScn_wp1 on cpu3 6.4 min
+16:13:31 start g0dM_wp2 cpu on cpu3
+16:15:06 start g4dS_wp2 cpu on cpu3
+16:16:15 done g0dM_wp2 on cpu3 2.7 min
+16:16:46 start g4dM_wp2 cpu on cpu3
+16:17:45 done g0dS_wp2 on cpu3 5.8 min
+16:18:28 start g4dSckn_wp2 cpu on cpu3
+16:19:59 done g4dM_wp2 on cpu3 3.2 min
+16:20:02 start g4dMckn_wp2 cpu on cpu3
+16:21:36 start g0dScn_wp2 cpu on cpu3
+16:22:33 done g4dS_wp2 on cpu3 7.5 min
+16:23:08 done g4dMckn_wp2 on cpu3 3.1 min
+16:23:09 start g4dScn_wp2 cpu on cpu3
+16:24:41 done g4dSckn_wp2 on cpu3 6.2 min
+16:24:43 start g0dMcn_wp2 cpu on cpu3
+16:26:16 start g4dMcn_wp2 cpu on cpu3
+16:26:38 done g0dMcn_wp2 on cpu3 1.9 min
+16:27:13 done g0dScn_wp2 on cpu3 5.6 min
+16:27:49 start g0dS_wp3 cpu on cpu3
+16:29:23 start g0dM_wp3 cpu on cpu3
+16:29:33 done g4dMcn_wp2 on cpu3 3.3 min
+16:30:19 done g4dScn_wp2 on cpu3 7.2 min
+16:30:56 start g4dS_wp3 cpu on cpu3
+16:32:27 done g0dM_wp3 on cpu3 3.1 min
+16:32:29 start g4dM_wp3 cpu on cpu3
+16:33:26 done g0dS_wp3 on cpu3 5.6 min
+16:34:02 start g4dSckn_wp3 cpu on cpu3
+16:35:35 start g4dMckn_wp3 cpu on cpu3
+16:36:09 done g4dM_wp3 on cpu3 3.7 min
+16:37:09 start g0dScn_wp3 cpu on cpu3
+16:37:54 done g4dS_wp3 on cpu3 7.0 min
+16:38:43 start g4dScn_wp3 cpu on cpu3
+16:38:53 done g4dMckn_wp3 on cpu3 3.3 min
+16:40:14 done g4dSckn_wp3 on cpu3 6.2 min
+16:40:16 start g0dMcn_wp3 cpu on cpu3
+16:41:49 start g4dMcn_wp3 cpu on cpu3
+16:41:59 done g0dMcn_wp3 on cpu3 1.7 min
+16:42:34 done g0dScn_wp3 on cpu3 5.4 min
+16:43:22 start g0dS_wp4 cpu on cpu3
+16:44:35 done g4dMcn_wp3 on cpu3 2.8 min
+16:44:59 start g0dM_wp4 cpu on cpu3
+16:45:56 done g4dScn_wp3 on cpu3 7.2 min
+16:46:32 start g4dS_wp4 cpu on cpu3
+16:47:45 done g0dM_wp4 on cpu3 2.8 min
+16:48:10 start g4dM_wp4 cpu on cpu3
+16:49:19 done g0dS_wp4 on cpu3 5.9 min
+16:49:43 start g4dSckn_wp4 cpu on cpu3
+16:51:16 start g4dMckn_wp4 cpu on cpu3
+16:51:55 done g4dM_wp4 on cpu3 3.8 min
+16:52:55 start g0dScn_wp4 cpu on cpu3
+16:53:29 done g4dS_wp4 on cpu3 6.9 min
+16:54:31 done g4dMckn_wp4 on cpu3 3.2 min
+16:54:33 start g4dScn_wp4 cpu on cpu3
+16:56:09 done g4dSckn_wp4 on cpu3 6.4 min
+16:56:12 start g0dMcn_wp4 cpu on cpu3
+16:57:45 start g4dMcn_wp4 cpu on cpu3
+16:58:18 done g0dMcn_wp4 on cpu3 2.1 min
+16:58:42 done g0dScn_wp4 on cpu3 5.8 min
+16:59:18 start g0dS_wp5 cpu on cpu3
+17:00:49 done g4dScn_wp4 on cpu3 6.3 min
+17:00:49 done g4dMcn_wp4 on cpu3 3.1 min
+17:00:52 start g0dM_wp5 cpu on cpu3
+17:02:24 start g4dS_wp5 cpu on cpu3
+17:03:44 done g0dM_wp5 on cpu3 2.9 min
+17:03:57 start g4dM_wp5 cpu on cpu3
+17:04:59 done g0dS_wp5 on cpu3 5.7 min
+17:05:35 start g4dSckn_wp5 cpu on cpu3
+17:07:08 start g4dMckn_wp5 cpu on cpu3
+17:07:30 done g4dM_wp5 on cpu3 3.6 min
+17:08:46 start g0dScn_wp5 cpu on cpu3
+17:09:26 done g4dS_wp5 on cpu3 7.0 min
+17:10:26 start g4dScn_wp5 cpu on cpu3
+17:10:36 done g4dMckn_wp5 on cpu3 3.5 min
+17:11:58 done g4dSckn_wp5 on cpu3 6.4 min
+17:11:59 start g0dMcn_wp5 cpu on cpu3
+17:13:37 start g4dMcn_wp5 cpu on cpu3
+17:13:47 done g0dMcn_wp5 on cpu3 1.8 min
+17:14:22 done g0dScn_wp5 on cpu3 5.6 min
+17:15:10 start g0dS_wp6 cpu on cpu3
+17:16:18 done g4dMcn_wp5 on cpu3 2.7 min
+17:16:42 start g0dM_wp6 cpu on cpu3
+17:17:16 done g4dScn_wp5 on cpu3 6.8 min
+17:18:27 start g4dS_wp6 cpu on cpu3
+17:19:46 done g0dM_wp6 on cpu3 3.1 min
+17:20:00 start g4dM_wp6 cpu on cpu3
+17:21:31 done g0dS_wp6 on cpu3 6.4 min
+17:21:33 start g4dSckn_wp6 cpu on cpu3
+17:23:07 start g4dMckn_wp6 cpu on cpu3
+17:23:40 done g4dM_wp6 on cpu3 3.7 min
+17:24:40 start g0dScn_wp6 cpu on cpu3
+17:25:37 done g4dS_wp6 on cpu3 7.2 min
+17:26:13 start g4dScn_wp6 cpu on cpu3
+17:26:35 done g4dMckn_wp6 on cpu3 3.5 min
+17:27:47 start g0dMcn_wp6 cpu on cpu3
+17:28:20 done g4dSckn_wp6 on cpu3 6.8 min
+17:29:20 start g4dMcn_wp6 cpu on cpu3
+17:29:30 done g0dMcn_wp6 on cpu3 1.7 min
+17:30:51 done g0dScn_wp6 on cpu3 6.2 min
+17:30:53 start g0dS_wp7 cpu on cpu3
+17:32:29 done g4dMcn_wp6 on cpu3 3.2 min
+17:32:31 start g0dM_wp7 cpu on cpu3
+17:32:52 done g4dScn_wp6 on cpu3 6.7 min
+17:34:03 start g4dS_wp7 cpu on cpu3
+17:35:35 done g0dM_wp7 on cpu3 3.1 min
+17:35:36 start g4dM_wp7 cpu on cpu3
+17:37:08 done g0dS_wp7 on cpu3 6.3 min
+17:37:10 start g4dSckn_wp7 cpu on cpu3
+17:38:48 start g4dMckn_wp7 cpu on cpu3
+17:39:09 done g4dM_wp7 on cpu3 3.5 min
+17:40:19 start g0dScn_wp7 cpu on cpu3
+17:41:05 done g4dS_wp7 on cpu3 7.0 min
+17:41:53 start g4dScn_wp7 cpu on cpu3
+17:42:07 done g4dMckn_wp7 on cpu3 3.3 min
+17:43:30 done g4dSckn_wp7 on cpu3 6.3 min
+17:43:31 start g0dMcn_wp7 cpu on cpu3
+17:45:05 start g4dMcn_wp7 cpu on cpu3
+17:45:26 done g0dMcn_wp7 on cpu3 1.9 min
+17:45:49 done g0dScn_wp7 on cpu3 5.5 min
+17:46:37 start g0dS_wp8 cpu on cpu3
+17:47:57 done g4dMcn_wp7 on cpu3 2.9 min
+17:48:10 start g0dM_wp8 cpu on cpu3
+17:48:44 done g4dScn_wp7 on cpu3 6.9 min
+17:49:44 start g4dS_wp8 cpu on cpu3
+17:51:09 done g0dM_wp8 on cpu3 3.0 min
+17:51:22 start g4dM_wp8 cpu on cpu3
+17:52:53 done g0dS_wp8 on cpu3 6.3 min
+17:52:55 start g4dSckn_wp8 cpu on cpu3
+17:54:29 start g4dMckn_wp8 cpu on cpu3
+17:54:39 done g4dM_wp8 on cpu3 3.3 min
+17:56:02 start g0dScn_wp8 cpu on cpu3
+17:56:48 done g4dS_wp8 on cpu3 7.1 min
+17:57:35 start g4dScn_wp8 cpu on cpu3
+17:57:45 done g4dMckn_wp8 on cpu3 3.3 min
+17:59:13 done g4dSckn_wp8 on cpu3 6.3 min
+17:59:14 start g0dMcn_wp8 cpu on cpu3
+18:00:53 start g4dMcn_wp8 cpu on cpu3
+18:01:03 done g0dMcn_wp8 on cpu3 1.8 min
+18:01:38 done g0dScn_wp8 on cpu3 5.6 min
+18:02:26 start g0dS_wp9 cpu on cpu3
+18:03:34 done g4dMcn_wp8 on cpu3 2.7 min
+18:03:59 start g0dM_wp9 cpu on cpu3
+18:04:09 done g4dScn_wp8 on cpu3 6.6 min
+18:05:31 start g4dS_wp9 cpu on cpu3
+18:07:03 done g0dM_wp9 on cpu3 3.1 min
+18:07:05 start g4dM_wp9 cpu on cpu3
+18:08:01 done g0dS_wp9 on cpu3 5.6 min
+18:08:38 start g4dSckn_wp9 cpu on cpu3
+18:10:11 start g4dMckn_wp9 cpu on cpu3
+18:10:45 done g4dM_wp9 on cpu3 3.7 min
+18:11:45 start g0dScn_wp9 cpu on cpu3
+18:11:55 done g4dS_wp9 on cpu3 6.4 min
+18:13:18 start g4dScn_wp9 cpu on cpu3
+18:13:32 done g4dMckn_wp9 on cpu3 3.4 min
+18:15:00 done g4dSckn_wp9 on cpu3 6.4 min
+18:15:02 start g0dMcn_wp9 cpu on cpu3
+18:16:36 start g4dMcn_wp9 cpu on cpu3
+18:17:09 done g0dMcn_wp9 on cpu3 2.1 min
+18:17:44 done g0dScn_wp9 on cpu3 6.0 min
+18:18:09 start g0dS_wp10 cpu on cpu3
+18:19:40 done g4dScn_wp9 on cpu3 6.4 min
+18:19:40 done g4dMcn_wp9 on cpu3 3.1 min
+18:19:42 start g0dM_wp10 cpu on cpu3
+18:21:14 start g4dS_wp10 cpu on cpu3
+18:22:48 start g4dM_wp10 cpu on cpu3
+18:22:58 done g0dM_wp10 on cpu3 3.3 min
+18:23:56 done g0dS_wp10 on cpu3 5.8 min
+18:24:21 start g4dSckn_wp10 cpu on cpu3
+18:25:54 start g4dMckn_wp10 cpu on cpu3
+18:26:20 done g4dM_wp10 on cpu3 3.5 min
+18:27:39 start g0dScn_wp10 cpu on cpu3
+18:28:01 done g4dS_wp10 on cpu3 6.8 min
+18:29:11 done g4dMckn_wp10 on cpu3 3.3 min
+18:29:12 start g4dScn_wp10 cpu on cpu3
+18:30:45 start g0dMcn_wp10 cpu on cpu3
+18:30:55 done g4dSckn_wp10 on cpu3 6.6 min
+18:32:19 start g4dMcn_wp10 cpu on cpu3
+18:32:41 done g0dMcn_wp10 on cpu3 1.9 min
+18:33:21 done g0dScn_wp10 on cpu3 5.7 min
+18:33:58 start g0dS_wp11 cpu on cpu3
+18:35:26 done g4dMcn_wp10 on cpu3 3.1 min
+18:35:39 start g0dM_wp11 cpu on cpu3
+18:35:49 done g4dScn_wp10 on cpu3 6.6 min
+18:37:13 start g4dS_wp11 cpu on cpu3
+18:38:44 done g0dM_wp11 on cpu3 3.1 min
+18:38:46 start g4dM_wp11 cpu on cpu3
+18:40:17 done g0dS_wp11 on cpu3 6.3 min
+18:40:20 start g4dSckn_wp11 cpu on cpu3
+18:42:00 start g4dMckn_wp11 cpu on cpu3
+18:42:21 done g4dM_wp11 on cpu3 3.6 min
+18:43:38 start g0dScn_wp11 cpu on cpu3
+18:44:23 done g4dS_wp11 on cpu3 7.2 min
+18:45:11 start g4dScn_wp11 cpu on cpu3
+18:45:21 done g4dMckn_wp11 on cpu3 3.3 min
+18:46:46 done g4dSckn_wp11 on cpu3 6.4 min
+18:46:48 start g0dMcn_wp11 cpu on cpu3
+18:48:22 start g4dMcn_wp11 cpu on cpu3
+18:48:55 done g0dMcn_wp11 on cpu3 2.1 min
+18:49:18 done g0dScn_wp11 on cpu3 5.7 min
+18:49:54 start g0dS_wp12 cpu on cpu3
+18:51:26 done g4dScn_wp11 on cpu3 6.3 min
+18:51:26 done g4dMcn_wp11 on cpu3 3.1 min
+18:51:27 start g0dM_wp12 cpu on cpu3
+18:53:01 start g4dS_wp12 cpu on cpu3
+18:54:34 start g4dM_wp12 cpu on cpu3
+18:54:44 done g0dM_wp12 on cpu3 3.3 min
+18:55:31 done g0dS_wp12 on cpu3 5.6 min
+18:56:06 start g4dSckn_wp12 cpu on cpu3
+18:57:40 start g4dMckn_wp12 cpu on cpu3
+18:58:14 done g4dM_wp12 on cpu3 3.7 min
+18:59:13 start g0dScn_wp12 cpu on cpu3
+18:59:47 done g4dS_wp12 on cpu3 6.8 min
+19:00:47 start g4dScn_wp12 cpu on cpu3
+19:00:57 done g4dMckn_wp12 on cpu3 3.3 min
+19:02:20 start g0dMcn_wp12 cpu on cpu3
+19:02:42 done g4dSckn_wp12 on cpu3 6.6 min
+19:03:53 start g4dMcn_wp12 cpu on cpu3
+19:04:27 done g0dMcn_wp12 on cpu3 2.1 min
+19:04:38 done g0dScn_wp12 on cpu3 5.4 min
+19:05:26 start g0dS_wp13 cpu on cpu3
+19:07:00 start g0dM_wp13 cpu on cpu3
+19:07:22 done g4dMcn_wp12 on cpu3 3.5 min
+19:07:45 done g4dScn_wp12 on cpu3 7.0 min
+19:08:33 start g4dS_wp13 cpu on cpu3
+19:10:04 done g0dM_wp13 on cpu3 3.1 min
+19:10:06 start g4dM_wp13 cpu on cpu3
+19:11:17 done g0dS_wp13 on cpu3 5.9 min
+19:11:43 start g4dSckn_wp13 cpu on cpu3
+19:13:16 start g4dMckn_wp13 cpu on cpu3
+19:13:37 done g4dM_wp13 on cpu3 3.5 min
+19:14:52 start g0dScn_wp13 cpu on cpu3
+19:15:14 done g4dS_wp13 on cpu3 6.7 min
+19:16:25 start g4dScn_wp13 cpu on cpu3
+19:16:35 done g4dMckn_wp13 on cpu3 3.3 min
+19:18:00 done g4dSckn_wp13 on cpu3 6.3 min
+19:18:01 start g0dMcn_wp13 cpu on cpu3
+19:19:32 start g4dMcn_wp13 cpu on cpu3
+19:20:16 done g0dScn_wp13 on cpu3 5.4 min
+19:20:16 done g0dMcn_wp13 on cpu3 2.3 min
+19:21:04 start g0dS_wp14 cpu on cpu3
+19:22:39 done g4dMcn_wp13 on cpu3 3.1 min
+19:22:41 start g0dM_wp14 cpu on cpu3
+19:23:14 done g4dScn_wp13 on cpu3 6.8 min
+19:24:19 start g4dS_wp14 cpu on cpu3
+19:25:39 done g0dM_wp14 on cpu3 3.0 min
+19:25:51 start g4dM_wp14 cpu on cpu3
+19:27:11 done g0dS_wp14 on cpu3 6.1 min
+19:27:24 start g4dSckn_wp14 cpu on cpu3
+19:28:57 start g4dMckn_wp14 cpu on cpu3
+19:29:19 done g4dM_wp14 on cpu3 3.5 min
+19:30:30 start g0dScn_wp14 cpu on cpu3
+19:30:52 done g4dS_wp14 on cpu3 6.6 min
+19:32:09 start g4dScn_wp14 cpu on cpu3
+19:32:19 done g4dMckn_wp14 on cpu3 3.4 min
+19:33:41 start g0dMcn_wp14 cpu on cpu3
+19:34:14 done g4dSckn_wp14 on cpu3 6.8 min
+19:35:13 start g4dMcn_wp14 cpu on cpu3
+19:35:47 done g0dMcn_wp14 on cpu3 2.1 min
+19:35:58 done g0dScn_wp14 on cpu3 5.5 min
+19:36:45 start g0dS_wp15 cpu on cpu3
+19:38:16 done g4dMcn_wp14 on cpu3 3.0 min
+19:38:17 start g0dM_wp15 cpu on cpu3
+19:38:27 done g4dScn_wp14 on cpu3 6.3 min
+19:39:49 start g4dS_wp15 cpu on cpu3
+19:41:19 done g0dM_wp15 on cpu3 3.0 min
+19:41:20 start g4dM_wp15 cpu on cpu3
+19:42:54 start g4dSckn_wp15 cpu on cpu3
+19:43:15 done g0dS_wp15 on cpu3 6.5 min
+19:44:26 start g4dMckn_wp15 cpu on cpu3
+19:44:59 done g4dM_wp15 on cpu3 3.6 min
+19:45:58 start g0dScn_wp15 cpu on cpu3
+19:46:20 done g4dS_wp15 on cpu3 6.5 min
+19:47:31 start g4dScn_wp15 cpu on cpu3
+19:47:52 done g4dMckn_wp15 on cpu3 3.4 min
+19:49:03 start g0dMcn_wp15 cpu on cpu3
+19:49:36 done g4dSckn_wp15 on cpu3 6.7 min
+19:50:40 start g4dMcn_wp15 cpu on cpu3
+19:51:02 done g0dMcn_wp15 on cpu3 2.0 min
+19:51:48 done g0dScn_wp15 on cpu3 5.8 min
+19:52:12 start g0dS_wp16 cpu on cpu3
+19:53:36 done g4dMcn_wp15 on cpu3 2.9 min
+19:53:49 start g0dM_wp16 cpu on cpu3
+19:54:33 done g4dScn_wp15 on cpu3 7.0 min
+19:55:21 start g4dS_wp16 cpu on cpu3
+19:56:40 done g0dM_wp16 on cpu3 2.9 min
+19:56:53 start g4dM_wp16 cpu on cpu3
+19:57:51 memory guard: suspend g4dM_wp16
+19:58:01 done g0dS_wp16 on cpu3 5.8 min
+19:58:02 memory guard: resume g4dM_wp16
+19:59:44 done g4dM_wp16 on cpu3 2.9 min
+19:59:45 start g4dSckn_wp16 cpu on cpu3
+20:01:16 done g4dS_wp16 on cpu3 5.9 min
+20:01:17 start g4dMckn_wp16 cpu on cpu3
+20:04:44 done g4dMckn_wp16 on cpu3 3.4 min
+20:04:46 start g0dScn_wp16 cpu on cpu3
+20:05:42 done g4dSckn_wp16 on cpu3 5.9 min
+20:06:18 start g4dScn_wp16 cpu on cpu3
+20:10:03 done g0dScn_wp16 on cpu3 5.3 min
+20:10:05 start g0dMcn_wp16 cpu on cpu3
+20:12:18 done g0dMcn_wp16 on cpu3 2.2 min
+20:12:19 start g4dMcn_wp16 cpu on cpu3
+20:13:33 done g4dScn_wp16 on cpu3 7.2 min
+20:13:57 start g0dS_wp17 cpu on cpu3
+20:15:17 done g4dMcn_wp16 on cpu3 3.0 min
+20:15:30 start g0dM_wp17 cpu on cpu3
+20:18:34 done g0dM_wp17 on cpu3 3.1 min
+20:18:35 start g4dS_wp17 cpu on cpu3
+20:19:59 done g0dS_wp17 on cpu3 6.0 min
+20:20:13 start g4dM_wp17 cpu on cpu3
+20:24:26 done g4dM_wp17 on cpu3 4.2 min
+20:24:27 start g4dSckn_wp17 cpu on cpu3
+20:25:47 done g4dS_wp17 on cpu3 7.2 min
+20:26:05 start g4dMckn_wp17 cpu on cpu3
+20:29:52 done g4dMckn_wp17 on cpu3 3.8 min
+20:29:53 start g0dScn_wp17 cpu on cpu3
+20:31:18 done g4dSckn_wp17 on cpu3 6.8 min
+20:31:31 start g4dScn_wp17 cpu on cpu3
+20:36:29 done g0dScn_wp17 on cpu3 6.6 min
+20:36:31 start g0dMcn_wp17 cpu on cpu3
+20:38:47 done g0dMcn_wp17 on cpu3 2.3 min
+20:38:49 start g4dMcn_wp17 cpu on cpu3
+20:38:59 done g4dScn_wp17 on cpu3 7.5 min
+20:40:20 start g0dS_wp18 cpu on cpu3
+20:41:56 done g4dMcn_wp17 on cpu3 3.1 min
+20:41:57 start g0dM_wp18 cpu on cpu3
+20:45:13 done g0dM_wp18 on cpu3 3.3 min
+20:45:15 start g4dS_wp18 cpu on cpu3
+20:46:30 done g0dS_wp18 on cpu3 6.2 min
+20:46:54 start g4dM_wp18 cpu on cpu3
+20:50:47 done g4dM_wp18 on cpu3 3.9 min
+20:50:49 start g4dSckn_wp18 cpu on cpu3
+20:52:31 done g4dS_wp18 on cpu3 7.3 min
+20:52:32 start g4dMckn_wp18 cpu on cpu3
+20:56:18 done g4dMckn_wp18 on cpu3 3.8 min
+20:56:19 start g0dScn_wp18 cpu on cpu3
+20:58:08 done g4dSckn_wp18 on cpu3 7.3 min
+20:58:09 start g4dScn_wp18 cpu on cpu3
+21:02:25 done g0dScn_wp18 on cpu3 6.1 min
+21:02:27 start g0dMcn_wp18 cpu on cpu3
+21:04:27 done g0dMcn_wp18 on cpu3 2.0 min
+21:04:29 start g4dMcn_wp18 cpu on cpu3
+21:05:25 done g4dScn_wp18 on cpu3 7.3 min
+21:06:01 start g0dS_wp19 cpu on cpu3
+21:07:54 done g4dMcn_wp18 on cpu3 3.4 min
+21:07:56 start g0dM_wp19 cpu on cpu3
+21:10:35 done g0dM_wp19 on cpu3 2.7 min
+21:10:37 start g4dS_wp19 cpu on cpu3
+21:11:14 done g0dS_wp19 on cpu3 5.2 min
+21:12:13 start g4dM_wp19 cpu on cpu3
+21:15:42 done g4dM_wp19 on cpu3 3.5 min
+21:15:44 start g4dSckn_wp19 cpu on cpu3
+21:16:53 done g4dS_wp19 on cpu3 6.3 min
+21:17:17 start g4dMckn_wp19 cpu on cpu3
+21:20:21 done g4dMckn_wp19 on cpu3 3.1 min
+21:20:22 start g0dScn_wp19 cpu on cpu3
+21:21:42 done g4dSckn_wp19 on cpu3 6.0 min
+21:21:55 start g4dScn_wp19 cpu on cpu3
+21:25:57 done g0dScn_wp19 on cpu3 5.6 min
+21:25:59 start g0dMcn_wp19 cpu on cpu3
+21:27:41 done g0dMcn_wp19 on cpu3 1.7 min
+21:27:43 start g4dMcn_wp19 cpu on cpu3
+21:28:05 done g4dScn_wp19 on cpu3 6.2 min
+21:30:00 done g4dMcn_wp19 on cpu3 2.3 min

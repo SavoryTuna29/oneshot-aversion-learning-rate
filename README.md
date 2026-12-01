@@ -8,7 +8,7 @@ Anthropic was not involved in this work and does not endorse it; 'Claude' names 
 
 - `paper.md` / `paper.pdf`: the paper.
 - `figs/`: figures.
-- `repro/`: simulator, run logs and configs (1,546 runs; per-run model dumps are not included, about 80 MB each),
+- `repro/`: simulator, run logs and configs (1,746 runs; per-run model dumps are not included, about 80 MB each),
   `reproduce_numbers.py` (prints every number in the paper; numpy only) and `make_figures.py`.
 - `prereg/`: the pre-registrations the paper cites.
 - `reviews/`: red-team reviews and the literature check.

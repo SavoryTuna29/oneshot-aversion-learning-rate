@@ -341,4 +341,70 @@ _lm =[json.load(open(os.path.join(D, r, "config.json")))["minutes"] for r in sor
 say("G.run_minutes_p5/p50/p95", [round(float(x), 1) for x in np.percentile(_lm, [5, 50, 95])])
 say("G.run_minutes_min/max", [round(float(min(_lm)), 1), round(float(max(_lm)), 1)])
 say("G.post.D150_zero_needs_n[S/M]", [round((math.exp(OUT["G.LR1.gap_K0-K4_gen150[S]"][0]) - 1) / 4, 3), round((math.exp(OUT["G.LR1.gap_K0-K4_gen150[M]"][0]) - 1) / 4, 3)])
+# ---------------- H. addendum (v3): replication of C1/C2 on a third CPU class (tags _wp0.._wp19; prereg/p1_controls.md) ----------------
+# Readouts H.C1* / H.C2* are those of the frozen scorer frozen_scorers/p1c_score_rep3.py (= section F on the _wp tags).
+# Everything labelled H.post was added after the frozen scorer had run.
+print("== H. addendum (v3): replication of C1/C2 on a third CPU class (cpu3), 20 fresh seed tags ==")
+import zlib
+WP = range(20)
+_wpr = sorted(r for r in os.listdir(D) if "_wp" in r)
+say("H.runs_done/total", f"{sum(done(r) for r in _wpr)}/{len(_wpr)}")
+say("H.seed=crc32(j2live|1.4|tag)_all_runs", all(json.load(open(os.path.join(D, r, "config.json")))["seed"] ==
+                                                zlib.crc32(f"j2live|1.4|_{r.split('_')[-1]}".encode()) % 2 ** 31 for r in _wpr))
+def bdiff(a, b, B=10000, seed=0):  # unpaired bootstrap of mean(a) - mean(b) (replication minus main grid; post hoc)
+    a, b = np.asarray(a, float), np.asarray(b, float); g = np.random.default_rng(seed)
+    m = a[g.integers(0, len(a), (B, len(a)))].mean(1) - b[g.integers(0, len(b), (B, len(b)))].mean(1)
+    return [round(float(a.mean() - b.mean()), 3), round(float(np.percentile(m, 2.5)), 3), round(float(np.percentile(m, 97.5)), 3)]
+def c1(tag, rng, d):
+    ks = [k for k in rng if all(done(f"{a}{tag}{k}") for a in (f"g0d{d}", f"g4d{d}", f"g4d{d}ckn"))]
+    a0 = np.array([dlog(f"g0d{d}{tag}{k}", "etaH", 0) for k in ks])
+    a4 = np.array([dlog(f"g4d{d}{tag}{k}", "etaH", 0) for k in ks])
+    a4c = np.array([dlog(f"g4d{d}ckn{tag}{k}", "etaH", 0) for k in ks])
+    ls = np.array([math.log(f(ends(f"g4d{d}ckn{tag}{k}")[0][1], "etaH") * (1 + f(ends(f"g4d{d}ckn{tag}{k}")[0][1], "K")
+                   * f(ends(f"g4d{d}ckn{tag}{k}")[0][1], "nov"))) - math.log(f(ends(f"g0d{d}{tag}{k}")[0][1], "etaH")) for k in ks])
+    return ks, a0, a4, a4c, ls
+def c2(tag, rng, d):
+    ks = [k for k in rng if done(f"g0d{d}cn{tag}{k}") and done(f"g4d{d}cn{tag}{k}")]
+    ok = [k for k in ks if last_n(f"g0d{d}cn{tag}{k}") >= 50 and last_n(f"g4d{d}cn{tag}{k}") >= 50]
+    a0 = np.array([dlog(f"g0d{d}cn{tag}{k}", "etaH", 0) for k in ok]); a4 = np.array([dlog(f"g4d{d}cn{tag}{k}", "etaH", 0) for k in ok])
+    return ks, ok, a0, a4
+for d in ("S", "M"):
+    ks, a0, a4, a4c, ls = c1("_wp", WP, d)
+    _, m0, m4, m4c, mls = c1("_wg", range(60), d)
+    say(f"H.C1.n[{d}]", len(ks))
+    say(f"H.C1.dlog_etaH_K0[{d}]", boot(a0))
+    say(f"H.C1.dlog_etaH_K4ckn[{d}]", boot(a4c))
+    say(f"H.C1.dlog_etaH_K4_uncosted[{d}]", boot(a4))
+    say(f"H.C1a.gap_K0-K4ckn[{d}]", boot(a0 - a4c))
+    say(f"H.C1b.log_s_K4ckn-log_alpha_K0[{d}]", boot(ls))
+    say(f"H.C1c.costed-uncosted_gap[{d}]", boot((a0 - a4c) - (a0 - a4)))
+    say(f"H.C1.nov_end_K4ckn[{d}]", boot([f(ends(f"g4d{d}ckn_wp{k}")[0][1], "nov") for k in ks]))
+    say(f"H.post.gap_K0-K4_uncosted[{d}]", boot(a0 - a4))
+    say(f"H.post.rep-main.gap_K0-K4_uncosted[{d}]", bdiff(a0 - a4, m0 - m4))
+    say(f"H.post.rep-main.C1a[{d}]", bdiff(a0 - a4c, m0 - m4c))
+    say(f"H.post.rep-main.C1b[{d}]", bdiff(ls, mls))
+    say(f"H.post.rep-main.C1c[{d}]", bdiff((a0 - a4c) - (a0 - a4), (m0 - m4c) - (m0 - m4)))
+    ks2, ok, b0, b4 = c2("_wp", WP, d)
+    _, _, n0, n4 = c2("_wg", range(60), d)
+    say(f"H.C2.n_used/n[{d}]", f"{len(ok)}/{len(ks2)}")
+    say(f"H.C2.dlog_etaH_K0[{d}]", boot(b0))
+    say(f"H.C2.dlog_etaH_K4[{d}]", boot(b4))
+    say(f"H.C2b.gap_K0-K4[{d}]", boot(b0 - b4))
+    say(f"H.post.rep-main.C2b[{d}]", bdiff(b0 - b4, n0 - n4))
+    say(f"H.C2.steps_per_gen_K0_frozen_t_end/46[{d}]", boot([json.load(open(os.path.join(D, f"g0d{d}cn_wp{k}", "config.json")))["t_end"] / 46 for k in ks2]))
+    say(f"H.orig.steps_per_gen_K0[{d}]", boot([json.load(open(os.path.join(D, f"g0d{d}_wp{k}", "config.json")))["t_end"] / 46 for k in WP if done(f"g0d{d}_wp{k}")]))
+    say(f"H.C2.n_end_K0[{d}]", boot([last_n(f"g0d{d}cn_wp{k}") for k in ks2]))
+    say(f"H.orig.n_end_K0[{d}]", boot([last_n(f"g0d{d}_wp{k}") for k in WP if done(f"g0d{d}_wp{k}")]))
+    say(f"H.post.seeds_K4ckn_below_K0[{d}]", f"{int(sum(a0 - a4c > 0))}/{len(ks)}")
+    say(f"H.post.seeds_K4_below_K0_uncosted[{d}]", f"{int(sum(a0 - a4 > 0))}/{len(ks)}")
+    say(f"H.post.seeds_K4cn_below_K0cn[{d}]", f"{int(sum(b0 - b4 > 0))}/{len(ok)}")
+_hm = [json.load(open(os.path.join(D, r, "config.json")))["minutes"] for r in _wpr if done(r)]
+say("H.run_minutes_p5/p50/p95", [round(float(x), 1) for x in np.percentile(_hm, [5, 50, 95])])
+say("H.run_minutes_max", round(float(max(_hm)), 1))
+say("H.runs_over_15_minutes", sorted(r for r in _wpr if json.load(open(os.path.join(D, r, "config.json")))["minutes"] > 15))
+say("H.all_S/M_runs_reached_gen46", all(last_gen(r) >= 46 for r in _wpr))
+for d in ("S", "M"):  # post hoc: tag _wp0 held the slow, suspended runs (paper section 10); results without it
+    ks2, ok, b0, b4 = c2("_wp", range(1, 20), d)
+    ks, a0, a4, a4c, ls = c1("_wp", range(1, 20), d)
+    say(f"H.post.without_wp0.C1a/C2b/C1b[{d}]", [boot(a0 - a4c), boot(b0 - b4), boot(ls)])
 json.dump(OUT, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "numbers.json"), "w"), indent=1)

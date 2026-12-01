@@ -22,3 +22,11 @@ SHA-256 hashes recorded at registration time do not apply to these copies.
 p1_longrun.md's heading says "Registered before any run"; in fact the file was saved two seconds before the
 runs were queued and its hash (with the scorer's) was taken 34 seconds after the first run started, before
 any run had finished (paper section 9; `p1_longrun_schedule_log.txt`).
+
+p1_controls.md's replication addendum (third CPU class; paper section 10) gives "~12:20" in its heading; in fact
+it was written at 12:09:32 and its scorer hashed at 12:09:33, 24 seconds before the first replication run started.
+Only the scorer was hashed (SHA-256 a1e2dc98cc67c04bdad9ff68bfd7d2d20060124c83d5129a3b82c72bb08a4a0d, of the file
+before its machine name was replaced for publication). The prediction text was first committed at 14:44, when 4 of
+the 200 runs had finished (g0dS_wp0, g0dM_wp0, g4dS_wp0, g4dM_wp0), and is unchanged since; no replication output
+was opened before scoring (research notebook; not checkable here). Deviations are recorded at the end of
+p1_controls.md; start and finish times are in `p1_replication_schedule_log.txt`.

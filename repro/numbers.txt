@@ -285,3 +285,62 @@ G.post.null_target_gap=log(1+4n)[M] 1.27
 G.run_minutes_p5/p50/p95           [29.4, 45.3, 66.6]
 G.run_minutes_min/max              [21.9, 71.7]
 G.post.D150_zero_needs_n[S/M]      [0.252, 0.167]
+== H. addendum (v3): replication of C1/C2 on a third CPU class (cpu3), 20 fresh seed tags ==
+H.runs_done/total                  200/200
+H.seed=crc32(j2live|1.4|tag)_all_runs True
+H.C1.n[S]                          20
+H.C1.dlog_etaH_K0[S]               [0.603, 0.591, 0.615]
+H.C1.dlog_etaH_K4ckn[S]            [-0.148, -0.17, -0.126]
+H.C1.dlog_etaH_K4_uncosted[S]      [0.057, 0.029, 0.086]
+H.C1a.gap_K0-K4ckn[S]              [0.751, 0.73, 0.771]
+H.C1b.log_s_K4ckn-log_alpha_K0[S]  [0.396, 0.362, 0.435]
+H.C1c.costed-uncosted_gap[S]       [0.205, 0.172, 0.241]
+H.C1.nov_end_K4ckn[S]              [0.539, 0.521, 0.566]
+H.post.gap_K0-K4_uncosted[S]       [0.546, 0.508, 0.581]
+H.post.rep-main.gap_K0-K4_uncosted[S] [0.025, -0.017, 0.063]
+H.post.rep-main.C1a[S]             [0.004, -0.021, 0.029]
+H.post.rep-main.C1b[S]             [0.009, -0.029, 0.051]
+H.post.rep-main.C1c[S]             [-0.02, -0.058, 0.02]
+H.C2.n_used/n[S]                   20/20
+H.C2.dlog_etaH_K0[S]               [0.648, 0.634, 0.663]
+H.C2.dlog_etaH_K4[S]               [0.077, 0.054, 0.101]
+H.C2b.gap_K0-K4[S]                 [0.571, 0.543, 0.598]
+H.post.rep-main.C2b[S]             [0.012, -0.022, 0.045]
+H.C2.steps_per_gen_K0_frozen_t_end/46[S] [157.136, 154.487, 159.877]
+H.orig.steps_per_gen_K0[S]         [150.832, 148.015, 153.715]
+H.C2.n_end_K0[S]                   [1585.15, 1543.8, 1624.401]
+H.orig.n_end_K0[S]                 [1667.5, 1613.896, 1725.051]
+H.post.seeds_K4ckn_below_K0[S]     20/20
+H.post.seeds_K4_below_K0_uncosted[S] 20/20
+H.post.seeds_K4cn_below_K0cn[S]    20/20
+H.C1.n[M]                          20
+H.C1.dlog_etaH_K0[M]               [0.408, 0.378, 0.441]
+H.C1.dlog_etaH_K4ckn[M]            [-0.28, -0.32, -0.241]
+H.C1.dlog_etaH_K4_uncosted[M]      [0.016, -0.022, 0.058]
+H.C1a.gap_K0-K4ckn[M]              [0.689, 0.642, 0.739]
+H.C1b.log_s_K4ckn-log_alpha_K0[M]  [0.565, 0.516, 0.611]
+H.C1c.costed-uncosted_gap[M]       [0.297, 0.239, 0.357]
+H.C1.nov_end_K4ckn[M]              [0.627, 0.613, 0.643]
+H.post.gap_K0-K4_uncosted[M]       [0.392, 0.341, 0.438]
+H.post.rep-main.gap_K0-K4_uncosted[M] [0.003, -0.054, 0.057]
+H.post.rep-main.C1a[M]             [0.028, -0.027, 0.086]
+H.post.rep-main.C1b[M]             [-0.043, -0.1, 0.012]
+H.post.rep-main.C1c[M]             [0.025, -0.04, 0.092]
+H.C2.n_used/n[M]                   20/20
+H.C2.dlog_etaH_K0[M]               [0.592, 0.543, 0.641]
+H.C2.dlog_etaH_K4[M]               [0.112, 0.06, 0.159]
+H.C2b.gap_K0-K4[M]                 [0.48, 0.427, 0.538]
+H.post.rep-main.C2b[M]             [0.006, -0.063, 0.079]
+H.C2.steps_per_gen_K0_frozen_t_end/46[M] [130.483, 127.108, 133.858]
+H.orig.steps_per_gen_K0[M]         [103.455, 101.722, 105.39]
+H.C2.n_end_K0[M]                   [578.0, 534.599, 624.454]
+H.orig.n_end_K0[M]                 [1082.95, 1051.55, 1112.7]
+H.post.seeds_K4ckn_below_K0[M]     20/20
+H.post.seeds_K4_below_K0_uncosted[M] 20/20
+H.post.seeds_K4cn_below_K0cn[M]    20/20
+H.run_minutes_p5/p50/p95           [1.8, 5.1, 7.1]
+H.run_minutes_max                  211.3
+H.runs_over_15_minutes             ['g0dScn_wp0', 'g4dMckn_wp0', 'g4dS_wp0', 'g4dSckn_wp0']
+H.all_S/M_runs_reached_gen46       True
+H.post.without_wp0.C1a/C2b/C1b[S]  [[0.753, 0.731, 0.774], [0.565, 0.537, 0.591], [0.395, 0.359, 0.437]]
+H.post.without_wp0.C1a/C2b/C1b[M]  [[0.685, 0.636, 0.736], [0.462, 0.417, 0.508], [0.568, 0.519, 0.615]]

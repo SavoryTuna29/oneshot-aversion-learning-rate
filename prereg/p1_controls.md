@@ -126,6 +126,8 @@ Requested by the project lead. This is a REPLICATION. It is reported beside the 
   reported as a failed replication, with n.
 
 [line removed for publication: machine scheduling, an unrelated project, or an account name]
+[line removed for publication: machine scheduling, an unrelated project, or an account name]
+[line removed for publication: machine scheduling, an unrelated project, or an account name]
 - Scheduling only; no science code changed. Jobs in flight were adopted or relaunched by the restart.
 
 ## GATE RESULT (11-30, 480/480 runs; runs/p1c_score.json, runs/p1c_c2a_covariate.json). Mean [95% seed-bootstrap CI]
@@ -145,3 +147,31 @@ log steps/gen, cn arms, S 60 / M 60 / L 16 seeds. Gap K0−K4: delayL −0.744 [
 [−0.276, −0.018], log spg −0.424 [−1.101, 0.328]. The delay shape survives the covariate; log spg ranges overlap only
 partly between classes (S 4.92–5.13, M 4.72–5.02, L 4.54–4.86), so the separation is partial.
 Hit count against stated P: C1-a, C1-b(excludes 0), C1-c, C2-b, C2-c, C2-d, C2-e hit; C2-a missed: 7/8 hits against 5.2 expected; C2-c and C2-d count only as weak or descriptive.
+
+## Correction 11-30 (~15:00, found by both independent red-teams of paper-1 draft 2)
+- The frozen steps/gen definition (t_end / 46) is wrong for runs that went extinct before generation 46: at delay L
+  (cost at bite) 32/60 K0 worlds went extinct, so t_end/46 understates their generation time.
+- Over K0 runs that reached generation 46: S 155.2, L 117.2 steps/gen, relative difference 0.245 (< 0.25). C2-a is
+  therefore reported as "not scorable as frozen" (0.386 frozen; 0.245 corrected), not as a MISS.
+- The pre-registered fallback outcome was dlog alpha (K0), not the gap: delayL −0.235 [−0.453, −0.004], log spg +0.076
+  [−0.354, 0.486] on 136 seeds; uninformative (16 selected near-collapsed L seeds). The gap regression above was a
+  post-hoc choice. C2-c / C2-d: not interpretable. C1-b: positive, but not diagnostic of the fixed-step null
+  (non-equilibrium, opposite starting points, nov ≈ 0.5 by construction).
+- Source of record: paper-1 repro/reproduce_numbers.py section F.
+
+## Deviations in the replication (recorded 11-30 ~11:00 pm, AFTER it was scored; found by the v3 red-team)
+- **Timing.** The addendum above was appended and p1c_score_rep3.py hashed (cpu3_blocks_1220.sha256) at 12:09:32-33, 24 s
+  before the first _wp run started (12:09:57). The heading's "~12:20" (and the "1220" in the hash file's name) is not the
+  writing time; why 12:20 was written is not recorded. The text was first
+  committed at 14:44 (fcf7cef), when 4 runs had finished (g0dS_wp0, g0dM_wp0, g4dS_wp0, g4dM_wp0); no _wp output was
+  opened before scoring (only finished-run counts were read).
+- **Code commit.** Six runs (g0d{S,M}_wp0, g4d{S,M}_wp0, g4d{S,M}ckn_wp0) started under d44c41f, the other 194 under
+  fcf7cef. The two commits differ only in files outside the simulator (designs, scorers, e1_*, test_e1.py,
+  remote_pool.py, sl_confirm_score.py); sim2.py and j2live.py are byte-identical. No bit-identity rerun was done.
+- **Suspensions.** The cpu3 memory guard suspended 5 runs mid-run (g4dSckn_wp0, g4dMckn_wp0, g4dS_wp0, g0dScn_wp0,
+  g4dM_wp16) and held new cpu3 launches 12:20-15:36. Their wall times (up to 211 min) include the suspended time.
+  Suspension pauses the process; it does not change its computation.
+- **Restart.** g0dS_wp0 was interrupted by the 12:13 scheduler restart and adopted by the restarted scheduler
+  ("done (adopted)" at 12:15:22); its wall time is normal.
+- **Threads.** cpu3 jobs launch with OMP_NUM_THREADS=MKL_NUM_THREADS=1 (remote_pool.py local launch). The thread count is
+  not logged per run, and thread invariance was never checked on cpu3.

@@ -24,7 +24,9 @@ Companion to `../paper.md`. Everything here is CC BY 4.0 (see `LICENSE`).
   - `g0d{S,M}_lg{0..9}`, `g4d{S,M}_lg{0..9}`, `g4d{S,M}ckn_lg{0..9}`: the 150-generation runs of the v2 addendum
     (paper §9). The last row of each `log.csv` is written when the run stops, at an arbitrary step; the other rows
     are every 200 steps.
-- `hardware_class.csv`: the CPU class (intel / amd) that ran each one-seed-per-world run. Paired arms never cross
+  - `g{0,4}d{S,M}_wp{0..19}`, `g4d{S,M}ckn_wp{0..19}`, `g{0,4}d{S,M}cn_wp{0..19}`: the replication of the main contrast
+    and both controls on a third CPU class (v3 addendum, paper §10).
+- `hardware_class.csv`: the CPU class (intel / amd / cpu3) that ran each one-seed-per-world run. Paired arms never cross
   classes.
 - `reproduce_numbers.py`: prints every number in the paper (labels in square brackets in the text) and writes
   `numbers.json`. Needs only numpy.
@@ -53,6 +55,8 @@ python sim/j2live.py --arm g4dM --tag _wg0 --worlds 1 --gens 46 --steps 20000 --
 - **Tags:** `_wg0`.. `_wg59` (grid), `_gx0`.. `_gx9` (delay 10–12).
 - **Long runs (§9):** `--tag _lg0` .. `_lg9 --worlds 1 --gens 150 --steps 60000 --cost-h 1 --diag 1`, arms `g0d{S,M}`,
   `g4d{S,M}`, `g4d{S,M}ckn`; about 22–72 minutes each.
+- **Replication on a third CPU class (§10):** tags `_wp0` .. `_wp19`, the grid's flags, arms `g{0,4}d{S,M}`,
+  `g4d{S,M}ckn`, `g{0,4}d{S,M}cn`; 1 CPU thread.
 - **η arms:** `live`, `livesplit`, `live_mm`, with tags `_wq0`.. `_wq59`.
 - **Earlier batched grid:** `--tag _r11g --worlds 10` (amd) or `--tag _r11gm --worlds 5` (intel), without `--diag`.
 - **Gradient assay:** first re-run the batched cell without `--outdir`, so that it saves `dump_end.pt` under

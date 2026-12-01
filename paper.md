@@ -2,7 +2,8 @@
 
 **Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle)
 **License:** CC BY 4.0 (text, figures, data and code)
-**Version:** v2, 2026-11-30 (v1 plus the addendum in §9: runs to 150 generations)
+**Version:** v3, 2026-11-30 (v2 plus the addendum in §10: the controls replicated on a third CPU class; v2 added §9:
+runs to 150 generations)
 
 > **Epistemic status and provenance.** AI-generated: written by Claude agents (Anthropic) under human direction.
 > Every experiment was **pre-registered**, with predictions and probabilities written before the runs they score were
@@ -46,6 +47,15 @@ delay was 1–3, 5–10 or 12–20 steps, with 60 independent seeds per cell.
     at delay 5–10. By the registered rule this counts against that account. We read it as unresolved: the shrinkage is
     small and its significance depends on the readout.
   - The account is still not settled.
+- **Replication (addendum, §10).** We replicated both controls with 20 new seeds on one machine of a third CPU class,
+  running the same code; this tests seeds and hardware, not the model.
+  - Both pre-registered replication predictions hit at both delays: costed K0 − K4 = +0.75 and +0.69; cost at the bite
+    +0.57 and +0.48.
+  - Post hoc, replication-minus-main differences are small (at most 0.043 in size), but differences of up to about 0.1
+    are not excluded.
+  - The prediction text was written, and its scorer hashed, 24 s before the first run started. The text itself was
+    first committed after 4 of the 200 runs had finished; by the research notebook (not checkable here), none of them
+    had been opened.
 
 Nine rows of pre-registered predictions missed or could not be scored as frozen (§6.1, §9); we withdrew five
 interpretations (§6.2).
@@ -375,11 +385,15 @@ worlds and cost levels is open.
 | LR-2 (v2, §9; primary) | D shrinks from gen 46 to 150 (CI > 0), S and M, uncosted | 0.45 | **MISS** (S hit; M CI spans 0; frozen readout biased against shrinkage, §9) |
 | LR-3 (v2, §9) | D at generation 150 CI excludes 0, S and M (arm not named) | 0.60 | HIT (uncosted and costed); D's zero point is not well defined (§9) |
 | LR-4 (v2, §9) | as LR-2, costed arm | 0.45 | HIT |
+| C1-a rep. (v3, §10) | costed K0 − K4 gap CI > 0 at S and M, 20 fresh seeds, third CPU class | 0.75 | HIT [H.C1a.*] |
+| C2-b rep. (v3, §10) | cost-at-bite K0 − K4 gap CI > 0 at S and M, same replication | 0.65 | HIT [H.C2b.*] |
+| C1-b rep. (v3, §10) | sign of C1-b matches the main grid at S and M (descriptive) | — | matches [H.C1b.*]; not diagnostic, and biased upward by the row written at stop (§4.5, §9) |
 
-**A pre-registered replication is still running.** The control pre-registration includes a frozen 20-seed
-replication of the main contrasts and both controls on a third CPU class. When v1 was written 4 of 200 runs had
-finished; at v2, 188 had. None has been scored. It will be scored with its frozen scorer once all 200 have finished
-and reported in the next version whatever it shows.
+**The pre-registered replication (v3, §10).** The control pre-registration included a frozen 20-seed replication of
+the main contrasts and both controls on a third CPU class. v1 and v2 reported it as running (4 and 188 of 200 runs
+finished). All 200 have finished, and it is scored with its frozen scorer in §10: both predictions hit at both delays,
+and C1-b's sign matches. The predictions were written 24 s before the first run started, but first committed after 4
+runs had finished, and some runs deviated from the registered conditions (§10).
 
 ### 6.2 Interpretations we withdrew
 
@@ -451,8 +465,8 @@ and reported in the next version whatever it shows.
 
 `repro/` contains:
 - the simulator (Python 3, PyTorch, CPU) and the founder population;
-- logs and configurations of all 1,546 runs used (1,006 main-grid, assay and η-arm runs; 480 control runs; 60
-  long runs, §9);
+- logs and configurations of all 1,746 runs used (1,006 main-grid, assay and η-arm runs; 480 control runs; 60
+  long runs, §9; 200 replication runs on a third CPU class, §10);
 - `reproduce_numbers.py`, which prints every number above (output saved as `numbers.txt`);
 - `make_figures.py`.
 
@@ -581,6 +595,90 @@ lifetimes, not evolution. The dotted line marks generation 46, where the main gr
   - n = 10 seeds per delay.
   - Runs took 22–72 minutes (5th–95th percentile 29–67) [G.run_minutes_min/max, G.run_minutes_p5/p50/p95].
   - The per-step diagnostic files (`diag.csv`, registered via `--diag 1`) are not shipped; nothing here uses them.
+
+## 10. Addendum (v3): the controls replicated on a third CPU class
+
+**Why.** The control pre-registration (`prereg/p1_controls.md`, addendum "C1/C2 replication on a third hardware
+class") froze a replication of the main contrasts and both controls: 20 fresh seed tags, all 10 arms of each tag on
+one machine of a third CPU class (`cpu3`), at delays 1–3 and 5–10. v1 and v2 said it would be reported whatever it
+showed. It is reported here, beside the main result and not pooled with it.
+
+**Timing of the registration.**
+- **When it was written.** The addendum text was written, and the scorer hashed, at 12:09 pm, 24 seconds before the
+  first replication run started. The heading's "~12:20" is not the time it was written.
+- **What the hash covers.** Only the scorer: SHA-256 a1e2dc98…a0d, given in full in `prereg/README.md`. The shipped
+  copy (`repro/frozen_scorers/p1c_score_rep3.py`) differs from the hashed file only in its docstring and output file
+  name, which named the machine, so its hash cannot be checked against this one.
+- **When it was committed.** The prediction text was first committed at 2:44 pm. By then 4 of the 200 runs had
+  finished: K = 0 and K = 4 uncosted, at both delays, of tag `_wp0`. No replication output was opened before scoring;
+  only the number of finished runs was checked.
+- **Verifiability.** These times come from the research notebook. Only the start and finish times
+  (`prereg/p1_replication_schedule_log.txt`) can be checked in this package.
+
+**Deviations (recorded after scoring, at the end of `prereg/p1_controls.md`).**
+- **Code commit.** Six runs (K = 0, K = 4 and K = 4 costed of tag `_wp0`, both delays) started under an earlier code
+  commit than the other 194. The two commits differ only in files outside the simulator. No bit-identity rerun was
+  done.
+- **Suspensions.** The machine's memory guard suspended five runs part-way through; four of them are `_wp0` runs.
+  Their wall times (up to 211 minutes [H.run_minutes_max], against a median of 5 [H.run_minutes_p5/p50/p95]) include
+  the suspended time. Suspension pauses a process without changing its computation.
+- **Restart.** One run (`g0dS_wp0`) was interrupted by a scheduler restart and taken over by the restarted scheduler;
+  its wall time is normal.
+- **Threads.** Runs were launched with one thread, but the thread count is not logged per run, and thread invariance
+  was not checked on this CPU class.
+
+**Design.**
+- **Settings.** As in §4.5: 46 generations, one world per run, cap 20,000 steps.
+- **Arms.** K = 0 and K = 4 (fresh partners for the main grid), C1 (K = 4 costed), and C2 (cost paid at the bite, K = 0
+  and K = 4), at delays 1–3 and 5–10: 200 runs. Delay 12–20 was not run.
+- **What is new.** The seeds (tags `_wp0`–`_wp19`) and the CPU class. The code is the same, so this is not a test of the
+  model or its implementation.
+
+| Prediction (P) | Delay | Replication (20 seeds) | Main grid (60 seeds) | Outcome |
+|---|---|---|---|---|
+| C1-a holds: K0 − K4 costed, CI > 0 (0.75) | 1–3 | +0.751 [0.730, 0.771] | +0.747 [0.733, 0.761] | HIT |
+| | 5–10 | +0.689 [0.642, 0.739] | +0.660 [0.632, 0.690] | HIT |
+| C2-b holds: K0 − K4, cost at bite, CI > 0 (0.65) | 1–3 | +0.571 [0.543, 0.598] | +0.559 [0.541, 0.577] | HIT |
+| | 5–10 | +0.480 [0.427, 0.538] | +0.474 [0.430, 0.516] | HIT |
+| C1-b: sign matches the main grid (descriptive) | 1–3 | +0.396 [0.362, 0.435] | +0.387 [0.371, 0.404] | matches |
+| | 5–10 | +0.565 [0.516, 0.611] | +0.608 [0.576, 0.639] | matches |
+
+Sources: [H.C1a.*], [H.C2b.*], [H.C1b.*], [F.C1a.*], [F.C2b.*], [F.C1b.*].
+- All 20 seeds were kept in C2 at both delays; no world fell below 50 agents [H.C2.n_used/n].
+- Every replication run reached generation 46 [H.all_S/M_runs_reached_gen46], so the frozen steps-per-generation
+  measure (t_end/46) is valid here.
+- The frozen scorer also prints NaN or placeholder values for C2-a, C2-c and C2-e, which need delay 12–20. They are not
+  replication predictions.
+
+**Further comparisons (post hoc; not in the pre-registration).**
+- **The uncosted contrast.** K0 − K4 is +0.546 [0.508, 0.581] and +0.392 [0.341, 0.438] [H.post.gap_K0-K4_uncosted],
+  against +0.521 and +0.389 in the main grid [A.gap_K0-K4].
+- **Every seed.** Δlog α is lower at K = 4 than at K = 0 in every replication seed, in all three contrasts at both
+  delays (20/20 each) [H.post.seeds_*]. The main grid's uncosted contrast is likewise 60/60 [A.gap_K0-K4_pos].
+- **C1-c.** The costed − uncosted gap is +0.205 [0.172, 0.241] and +0.297 [0.239, 0.357] [H.C1c.*], against +0.225 and
+  +0.271 in the main grid [F.C1c.*].
+- **Size of the differences.**
+  - Replication minus main grid, the largest difference among the uncosted gap, C1-a, C1-b, C1-c and C2-b at either
+    delay is −0.043 [−0.100, 0.012] (C1-b at 5–10) [H.post.rep-main.*].
+  - These are unpaired bootstraps over two disjoint sets of seeds. With ten comparisons, no equivalence margin, and
+    percentile intervals that run slightly narrow at n = 20, the intervals show no detectable difference. They do not
+    show equivalence: differences of up to about 0.1 are not excluded (15–20% of the effect for C1-a, C2-b and C1-b; up
+    to about 30% for C1-c).
+- **Without tag `_wp0`.** That tag holds the six earlier-commit runs and four of the five suspended runs. It is also
+  the largest C2-b value at both delays. Dropping it changes no result: C1-a, C2-b and C1-b become +0.753, +0.565,
+  +0.395 at 1–3 and +0.685, +0.462, +0.568 at 5–10, all with CIs well above 0 [H.post.without_wp0.*].
+- **Same caveats.**
+  - C1-b remains not diagnostic of the fixed-step account, for the reasons in §4.5, including the shutdown-row bias
+    (§9).
+  - Generation time differs between delays here too: steps per generation at K = 0 with the cost at the bite are 157
+    and 130 [H.C2.steps_per_gen_K0_frozen_t_end/46].
+
+**What this means.**
+- **What it shows.** At delays 1–3 and 5–10, the dampening and its survival under both controls reproduce with 20 new
+  seeds on one machine of one additional CPU class. Within a class, runs are deterministic, so a new class mainly
+  changes floating-point rounding; it is closer to more seeds than to an independent hardware test.
+- **What it does not show.** The same code ran, so this is not a test of the model or its implementation. It adds
+  nothing on mechanism or on long delays.
 
 ## References
 

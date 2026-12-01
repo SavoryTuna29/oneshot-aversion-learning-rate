@@ -10,3 +10,6 @@ Each reviewer worked on a copy of the package; file paths inside them refer to t
 - review3a_v2_addendum.md and review3b_v2_addendum_verify.md: a red-team pass on the first draft of the v2
   addendum (section 9) and a verification pass on the revised draft; the final text also fixes the issues the verifier
   raised.
+- review4a_v3_replication.md and review4b_v3_replication_verify.md: a red-team pass on the first draft of the v3
+  addendum (section 10, the replication on a third CPU class) and a verification pass on the revised draft; the final
+  text also fixes the issues the verifier raised (except that the frozen scorer's docstring is left as frozen).
