@@ -2,7 +2,7 @@
 
 **Authors:** Claude (Anthropic) research agents, directed by SavoryTuna (a pseudonymous online handle)
 **License:** CC BY 4.0 (text, figures, data and code)
-**Version:** v1, 2026-11-30
+**Version:** v2, 2026-11-30 (v1 plus the addendum in §9: runs to 150 generations)
 
 > **Epistemic status and provenance.** AI-generated: written by Claude agents (Anthropic) under human direction.
 > Every experiment was **pre-registered**, with predictions and probabilities written before the runs they score were
@@ -37,8 +37,17 @@ delay was 1–3, 5–10 or 12–20 steps, with 60 independent seeds per cell.
   whole gain (graded and one-shot steps together) is still favoured at K = 4, at about a third of its K = 0 strength.
 - **H up, η down.** At high K the small net response is a rising gain H offset by a falling rate η. In a separate
   evolvable-K arm, matching η's mutation scale to H's removes about 67% of η's fall.
+- **Longer runs (addendum, §9).** We ran 10 fresh seeds per delay to 150 generations.
+  - The K0 − K4 gap grows to +0.70 and +0.51. At delay 1–3 most of that growth after generation 46 came before
+    generation 100, with no detectable change afterwards; at 5–10 neither period's change is clearly non-zero.
+  - A growing gap is what the "fixed effective step" account predicts. Its endpoint (about 1.1–1.3) rests on a summary
+    of the novelty factor that we cannot validate.
+  - The pre-registered primary test asked whether the K = 4 effective step converges toward the K = 0 rate. It missed
+    at delay 5–10. By the registered rule this counts against that account. We read it as unresolved: the shrinkage is
+    small and its significance depends on the readout.
+  - The account is still not settled.
 
-Eight rows of pre-registered predictions missed or could not be scored as frozen (§6.1); we withdrew five
+Nine rows of pre-registered predictions missed or could not be scored as frozen (§6.1, §9); we withdrew five
 interpretations (§6.2).
 
 ## 1. Question
@@ -258,6 +267,8 @@ Sources: [F.C1a.*], [F.C1c.*], [F.C1b.*]; 60 seeds per delay.
      summary. The charge also uses n averaged over both cue types, while the step at an actual illness is weighted by
      the novelty of the bites in the window.
   3. The one-shot step acts only on illness steps; on other steps the step is α. No single "effective step" exists.
+  4. (Found for v2, §9.) The end-state n is read from the extra log row written when a run stops, which can fall just
+     after a map re-draw, when n is high; this biases s, and so C1-b, upward.
   The pre-registration itself noted that dampening which survives costing cannot by itself refute this account, and
   its label for a positive C1-b was "free amplification". The C1 charge is also large (about three times the base
   price of α at n ≈ 0.5–0.6), so C1-a and C1-c ("α falls further") follow largely from the price, not from a test.
@@ -309,7 +320,8 @@ kept ≥ 50 agents; C1 error bars are smaller than the markers). (b) Steps per g
 **What the controls establish.** At delays 1–3 and 5–10, a fixed one-shot term lowers the 46-generation rise of the
 graded rate. This does not depend on the one-shot step being free or on the toxin cost being deferred. Whether
 evolution is converging on a fixed best learning step from different starting points (the "rescaling" account)
-remains open; it would need longer runs or founders whose effective step is matched across K.
+remains open; it would need longer runs or founders whose effective step is matched across K. Runs to 150
+generations (§9, added in v2) show some convergence at delay 1–3 and none clearly at 5–10; they do not settle it.
 
 **One candidate mechanism (untested).** A one-shot rule blames whatever was eaten in the credit window. When the
 window usually contains the culprit, the one-shot step is accurate and a higher graded rate adds less. This predicts
@@ -352,17 +364,22 @@ worlds and cost levels is open.
 | R13-5/6, WQ-5/6 | matched mutation relieves η; split relief at 60 seeds | 0.30–0.60 | HIT (WQ-5 barely) |
 | WQ-7 | S/M gap > 0; smaller at L | 0.70 | S/M part HIT; L part not interpretable (confounded) |
 | C1-a | costed K0 − K4 gap CI > 0 at S and M (sanity gate) | 0.80 | HIT |
-| C1-b | log s − log α CI excludes 0 at S and M | 0.50 | HIT (> 0, "free amplification"), but not diagnostic (§4.5) |
+| C1-b | log s − log α CI excludes 0 at S and M | 0.50 | HIT (> 0, "free amplification"), but not diagnostic (§4.5); its end-state n is read from the row written at stop, which biases s upward (§9) |
 | C1-c | costed gap ≥ uncosted gap at S and M | 0.60 | HIT |
 | C2-a | steps/gen differ < 25% between L and S (cost at bite) | 0.60 | **not scorable as frozen** (39% frozen; 24.5% corrected) |
 | C2-b | cost-at-bite K0 − K4 gap CI > 0 at S and M (primary) | 0.75 | HIT |
 | C2-c | cost-at-bite gap smaller at L than S | 0.55 | not interpretable (16 selected seeds) |
 | C2-d | K = 0 Δlog α at L higher with cost at bite | 0.60 | not interpretable (16 selected seeds) |
 | C2-e | end population at L < 25% of S (cost at bite) | 0.80 | HIT (0.02); added after a pilot that showed it |
+| LR-1 (v2, §9) | K0 − K4 gap CI > 0 at generation 150, S and M | 0.85 | HIT |
+| LR-2 (v2, §9; primary) | D shrinks from gen 46 to 150 (CI > 0), S and M, uncosted | 0.45 | **MISS** (S hit; M CI spans 0; frozen readout biased against shrinkage, §9) |
+| LR-3 (v2, §9) | D at generation 150 CI excludes 0, S and M (arm not named) | 0.60 | HIT (uncosted and costed); D's zero point is not well defined (§9) |
+| LR-4 (v2, §9) | as LR-2, costed arm | 0.45 | HIT |
 
 **A pre-registered replication is still running.** The control pre-registration includes a frozen 20-seed
-replication of the main contrasts and both controls on a third CPU class. At the time of writing 4 of 200 runs had
-finished. It will be reported as an addendum whatever it shows.
+replication of the main contrasts and both controls on a third CPU class. When v1 was written 4 of 200 runs had
+finished; at v2, 188 had. None has been scored. It will be scored with its frozen scorer once all 200 have finished
+and reported in the next version whatever it shows.
 
 ### 6.2 Interpretations we withdrew
 
@@ -394,7 +411,9 @@ finished. It will be reported as an addendum whatever it shows.
 - **One model.** One world family, body, toxin strength, epoch length and cost level, with coarse delay ranges. All
   seeds start from clones of one archived body.
 - **Not an equilibrium.** Runs stop at 46 generations, so a slower response can look like a smaller one, and runs at
-  different delays last different numbers of steps.
+  different delays last different numbers of steps. The 150-generation runs of §9 (10 seeds per delay, delays 1–3 and
+  5–10 only) show the gap persisting to generation 150 (growing at 1–3 up to about generation 100), which the
+  fixed-step account also predicts.
 - **K fixed, but f0 evolves.** K does not evolve in the grid, but newborn familiarity f0 does, so the realised
   one-shot strength can co-evolve with α.
 - **Smaller pieces.** The delay 10–12 row is 10 seeds on one class, and the gradient assay used batched populations.
@@ -432,7 +451,8 @@ finished. It will be reported as an addendum whatever it shows.
 
 `repro/` contains:
 - the simulator (Python 3, PyTorch, CPU) and the founder population;
-- logs and configurations of all 1,486 runs used (1,006 main-grid, assay and η-arm runs; 480 control runs);
+- logs and configurations of all 1,546 runs used (1,006 main-grid, assay and η-arm runs; 480 control runs; 60
+  long runs, §9);
 - `reproduce_numbers.py`, which prints every number above (output saved as `numbers.txt`);
 - `make_figures.py`.
 
@@ -447,6 +467,120 @@ python sim/j2live.py --arm g4dMcn --tag _wg0 --worlds 1 --gens 46 --steps 20000 
 
 Arm names: `g{K}d{S,M,L}` is the main grid; suffix `ckn` is control C1 and `cn` is control C2; `live`, `livesplit` and
 `live_mm` are the evolvable-K arms of §4.4.
+
+## 9. Addendum (v2): runs to 150 generations
+
+**Why.** §4.5 left open whether evolution is converging on one effective learning step from different starting points
+(the "fixed effective step" account), and said this needs longer runs. After v1 we pre-registered a small test
+(`prereg/p1_longrun.md`). It is reported here whatever it shows.
+
+**Timing of the registration.** The design and predictions were saved two seconds before the 60 runs were queued
+(3:12 pm). The scorer (`repro/frozen_scorers/p1_longrun_score.py`) was written and hashed with them 34 seconds after
+the first run started, and 34 minutes before the first run finished (3:47 pm). The file's heading says "Registered
+before any run (~3:20 pm)"; the time was an estimate, and the hash came after the runs started. A redacted
+scheduler-log extract is in `prereg/p1_longrun_schedule_log.txt`. The file timestamps come from the research
+notebook and cannot be checked from this package.
+
+**Design.**
+- **Arms.** K = 0, K = 4, and K = 4 with the one-shot step costed (C1), at delays 1–3 and 5–10.
+- **Seeds and hardware.** 10 fresh seed tags per delay (60 runs), each run to 150 generations. Each tag's three arms
+  ran on one machine, with five tags on each CPU class.
+- **Readout.** D(g) = log s(K = 4) − log α(K = 0), read from the first log row at or after generation g, with
+  s = α·(1 + K·n) as in C1-b. The fixed-step account predicts D → 0.
+- **Sources.** Every number below is printed in section G of `reproduce_numbers.py`. Everything after the
+  pre-registered table was added after the frozen scorer had run (post hoc), most of it in response to an internal
+  red-team review of a first draft of this section.
+
+**D and the gap are one quantity.** The arms of a tag share their founders, so
+D(g) = log(1 + 4·n(g)) − gap(g), where gap(g) is the K0 − K4 difference in Δlog α (up to rounding).
+- A growing gap and a shrinking D are therefore the same observation, not two findings.
+- The fixed-step account predicts the gap grows toward log(1 + 4·n). Over regular log rows from generation 100 to 150,
+  that target is 1.15 at delay 1–3 and 1.27 at 5–10 [G.post.null_target_gap=log(1+4n)].
+- A persistent, growing gap is not, by itself, evidence against that account.
+
+| Prediction (P) | Delay 1–3 | Delay 5–10 | Outcome |
+|---|---|---|---|
+| LR-1: K0 − K4 gap in Δlog α at gen 150, CI > 0 (0.85) | +0.697 [0.655, 0.738] | +0.511 [0.425, 0.584] | HIT |
+| LR-2 (primary): ∣D46∣ − ∣D150∣ > 0, CI excludes 0, uncosted K = 4 (0.45) | +0.105 [0.010, 0.196] | +0.058 [−0.060, 0.169] | **MISS** (delay 5–10) |
+| LR-3: D150 CI excludes 0 (arm not named; uncosted shown) (0.60) | +0.504 [0.438, 0.574] | +0.796 [0.721, 0.873] | HIT |
+| LR-4: as LR-2, costed K = 4 (0.45) | +0.174 [0.114, 0.231] | +0.242 [0.125, 0.343] | HIT |
+
+Sources: [G.LR1.*], [G.LR2/4.*], [G.D150[uncosted,*]]. The costed arm's D150, +0.185 [0.133, 0.241] and +0.371
+[0.313, 0.429] [G.D150[costed,*]], also excludes 0, so LR-3 is a hit whichever arm it meant.
+
+**The pre-registered reading, and where we depart from it.**
+- **The registered rule.** It read: "LR-2 miss → the difference is not shrinking: evidence against the null at this
+  horizon." By that rule, this result counts as evidence against the fixed-step account at 150 generations.
+- **We think the rule over-reads this outcome, for three reasons:**
+  - D does shrink in three of the four arm × delay cells (uncosted at 1–3, costed at both delays).
+  - The frozen D150 is biased upward (next item).
+  - At delay 5–10, whether the uncosted shrinkage clears zero depends on the readout.
+- **Our reading (a post-hoc departure from the registered rule).** D shrinks by about 0.06–0.09 at 5–10 (about 10% of
+  D46). Whether that clears zero depends on the readout: one of the four readouts below excludes 0.
+
+**A bias in the frozen readout.**
+- **Mechanism.** Regular log rows are written every 200 steps, so they land 0, 50 or 100 steps after a map re-draw;
+  n does not differ between these phases (0.530, 0.527 and 0.530 at delay 1–3; 0.630, 0.645 and 0.636 at 5–10, uncosted
+  [G.post.nov_regular_rows_by_t%150=0/50/100]). When a run reaches generation 150, the simulator writes one extra row
+  (`repro/sim/j2live.py`) at whatever step it stopped. If that step falls just after a re-draw, the safe-exposure
+  counts have just been reset and n is high.
+- **Size.** In the uncosted K = 4 arm, the extra row's n exceeds the preceding rows' by +0.05 at delay 1–3 and +0.04
+  at 5–10 [G.post.shutdown_row_nov_excess].
+- **Direction.** The bias raises the frozen D150, which pushes LR-2 toward a miss and LR-3 toward a hit. It also
+  produces the uptick at generation 150 in the first draft of Figure 5. (It touches C1-b's end-state s in §4.5 the
+  same way; that readout is already not diagnostic.)
+- **Four readouts of ∣D46∣ − ∣D∣ (uncosted); all but the frozen one avoid the extra row:**
+
+| Readout | Delay 1–3 | Delay 5–10 |
+|---|---|---|
+| frozen (first row at gen ≥ 150) | +0.105 [0.010, 0.196] | +0.058 [−0.060, 0.169] |
+| last regular row | +0.163 [0.099, 0.228] | +0.085 [−0.012, 0.171] |
+| regular-row means, gen 46–56 vs 140–150 | +0.136 [0.070, 0.196] | +0.077 [−0.009, 0.160] |
+| regular-row means, gen 41–51 vs 140–150 | +0.164 [0.097, 0.223] | +0.087 [0.012, 0.161] |
+
+Sources: [G.LR2/4.*], [G.post.lastregular.*], [G.post.window_trailing46-56/140-150.*], [G.post.window.*]. The costed
+arm's shrinkage excludes 0 under every readout.
+
+![Figure 5](figs/fig5_longrun.png)
+
+**Figure 5.** Runs to 150 generations: 10 seeds per delay, regular log rows only (the extra row written at stop is
+dropped). Bands are pointwise means ± t(0.975, 9)·SE, unpaired across arms in (a, b) and over per-seed paired
+differences in (c, d). (a, b) Δlog(η·H) from the founders. (c, d) D for the K = 4 arms, which the fixed-step account
+predicts falls to 0. D starts at log 5 because founders have n = 1, so its early fall is mostly n settling within
+lifetimes, not evolution. The dotted line marks generation 46, where the main grid stops.
+
+**What the runs show (descriptive).**
+- **The 46-generation result replicates on fresh seeds.** Read at generation 46, K0 − K4 is +0.51 [0.47, 0.55] and
+  +0.40 [0.33, 0.46] [G.post.gap_K0-K4_gen46], against +0.521 and +0.389 in the main grid [A.gap_K0-K4].
+- **The gap grows at 1–3 up to about generation 100; later changes, and both changes at 5–10, are not clearly non-zero.**
+  - At 1–3 it grows by +0.14 [0.08, 0.19] over generations 46–100, then +0.05 [−0.01, 0.11] over 100–150.
+  - At 5–10 the two changes are +0.07 [−0.003, 0.15] and +0.05 [−0.09, 0.15]; neither is clearly non-zero.
+  - Sources: [G.post.gap_change_gen46to100], [G.post.gap_change_gen100to150].
+- **D's slope over generations 100–150 (regular rows, uncosted).** It is −0.06 [−0.14, 0.01] per 50 generations at
+  1–3 and −0.03 [−0.12, 0.07] at 5–10 [G.post.D_slope_per50gen_100to150]. We cannot tell a plateau from slow
+  continued convergence.
+- **Which arm moves.**
+  - Uncosted arm: after generation 46, α at K = 0 rises (+0.60 → +0.74 and +0.38 → +0.49), while α at K = 4 barely
+    changes (+0.09 → +0.04; −0.01 → −0.02) [G.post.dlog_alpha_*]. So in the uncosted arm, D shrinks mainly through
+    K = 0.
+  - Costed K = 4 arm: α falls until about generation 90 (−0.16 → −0.24 and −0.25 → −0.42), then levels
+    [G.post.dlog_alpha_K4costed_gen46/90/150]. Both arms contribute there.
+
+**What this means for the account.**
+- **Not settled.** Over 150 generations the K0 − K4 gap is about 0.70 and 0.51. With the n summary used here, the
+  fixed-step account would eventually need 1.15 and 1.27, but that target is just D's zero point and inherits the
+  problem in the next item. We cannot tell whether the gap is still growing.
+- **D's zero point is not well defined.** It depends on how n is summarised. With the mean over both cue types,
+  D150 > 0. D150 = 0 would need an "effective" n of about 0.25 at delay 1–3 or 0.17 at 5–10 [G.post.D150_zero_needs_n], whereas at an actual
+  illness the toxic cue is nearly fully novel (§4.5). The sign and size of D are therefore not findings on their own;
+  only its change over time is.
+- **What it does show.**
+  - The dampening of α's rise persists to generation 150 in fresh seeds, and grows at delay 1–3.
+  - Neither the fixed-step account nor its alternatives is excluded by that.
+- **Scale and completeness.**
+  - n = 10 seeds per delay.
+  - Runs took 22–72 minutes (5th–95th percentile 29–67) [G.run_minutes_min/max, G.run_minutes_p5/p50/p95].
+  - The per-step diagnostic files (`diag.csv`, registered via `--diag 1`) are not shipped; nothing here uses them.
 
 ## References
 

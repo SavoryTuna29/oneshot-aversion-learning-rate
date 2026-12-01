@@ -7,3 +7,6 @@ Each reviewer worked on a copy of the package; file paths inside them refer to t
 - review1_draft1.md: led to the two control experiments (C1, C2).
 - review2a_draft2_numbers_code.md and review2b_draft2_claims.md: two independent passes on draft 2.
 - literature_check_draft2.md: novelty and citation check.
+- review3a_v2_addendum.md and review3b_v2_addendum_verify.md: a red-team pass on the first draft of the v2
+  addendum (section 9) and a verification pass on the revised draft; the final text also fixes the issues the verifier
+  raised.

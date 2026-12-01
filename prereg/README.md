@@ -17,3 +17,8 @@ SHA-256 hashes recorded at registration time do not apply to these copies.
 | replication_WQ.md | WQ-5..7 (one-seed-per-world replication) |
 | p1_controls.md | C1-a..c, C2-a..e, replication on cpu3 |
 | R12-Q1_panel_forecast.md | R12-Q1 |
+| p1_longrun.md | LR-1..4 (150-generation runs; addendum v2) |
+
+p1_longrun.md's heading says "Registered before any run"; in fact the file was saved two seconds before the
+runs were queued and its hash (with the scorer's) was taken 34 seconds after the first run started, before
+any run had finished (paper section 9; `p1_longrun_schedule_log.txt`).

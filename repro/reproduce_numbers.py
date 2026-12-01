@@ -247,4 +247,98 @@ for d in ("S", "M"):
     say(f"A.steps_per_gen_K4/K0[{d}]", round(float(np.mean([_sp(f"g4d{d}_wg{k}") for k in range(60)]) /
                                                    np.mean([_sp(f"g0d{d}_wg{k}") for k in range(60)])), 3))
 say("F.C2.usable_seeds_total", sum(int(OUT[f"F.C2.n_used/n[{d}]"].split("/")[0]) for d in "SML"))
+# ---------------- G. addendum (v2): 150-generation long runs (tags _lg0.._lg9; prereg/p1_longrun.md) ----------------
+print("== G. long runs, 150 generations (10 seeds per delay; frozen scorer: frozen_scorers/p1_longrun_score.py) ==")
+
+
+def lrows(run):  # rows with a logged H and generation (one world)
+    return [r for r in csv.DictReader(open(os.path.join(D, run, "log.csv"))) if r["H"] != "" and r["gen"] != ""]
+
+
+def lat(run, g):  # first logged row with mean generation >= g (else the last row), as in the frozen scorer
+    R_ = lrows(run)
+    return next((r for r in R_ if float(r["gen"]) >= g), R_[-1])
+
+
+def leff(r):  # s = mean(eta*H) * (1 + K * mean nov)
+    return f(r, "etaH") * (1 + f(r, "K") * f(r, "nov"))
+
+
+def lboot(d):
+    return boot(d) + [len(d)]
+
+
+GS = (46, 75, 100, 125, 150)
+for d in ("S", "M"):
+    ks = [k for k in range(10) if all(done(f"{a}_lg{k}") for a in (f"g0d{d}", f"g4d{d}", f"g4d{d}ckn"))]
+    la = lambda run, g: math.log(f(lat(run, g), "etaH") / f(lrows(run)[0], "etaH"))
+    say(f"G.n_seeds[{d}]", len(ks))
+    say(f"G.gen_reached_min[{d}]", round(min(float(lrows(f"{a}_lg{k}")[-1]["gen"]) for k in ks
+                                             for a in (f"g0d{d}", f"g4d{d}", f"g4d{d}ckn")), 1))
+    # pre-registered readouts (LR-1..LR-4), identical to the frozen scorer
+    say(f"G.LR1.gap_K0-K4_gen150[{d}]", lboot([la(f"g0d{d}_lg{k}", 150) - la(f"g4d{d}_lg{k}", 150) for k in ks]))
+    for arm, tag in ((f"g4d{d}", "uncosted"), (f"g4d{d}ckn", "costed")):
+        Dg = {g: [math.log(leff(lat(f"{arm}_lg{k}", g))) - math.log(f(lat(f"g0d{d}_lg{k}", g), "etaH")) for k in ks] for g in GS}
+        say(f"G.D46[{tag},{d}]", lboot(Dg[46]))
+        say(f"G.D150[{tag},{d}]", lboot(Dg[150]))
+        say(f"G.LR2/4.|D46|-|D150|[{tag},{d}]", lboot([abs(a) - abs(b) for a, b in zip(Dg[46], Dg[150])]))
+        # descriptive, added after scoring: D along the run, n, and the K4 arm's own alpha
+        say(f"G.post.D_at_gen46/75/100/125/150[{tag},{d}]", [round(float(np.mean(Dg[g])), 3) for g in GS])
+        say(f"G.post.nov_at_gen46/150[{tag},{d}]", [round(float(np.mean([f(lat(f'{arm}_lg{k}', g), 'nov') for k in ks])), 3) for g in (46, 150)])
+        say(f"G.post.dlog_alpha_gen46/150[{tag},{d}]", [round(float(np.mean([la(f'{arm}_lg{k}', g) for k in ks])), 3) for g in (46, 150)])
+        say(f"G.post.D_shrinks_46to150[{tag},{d}]", f"{sum(abs(b) < abs(a) for a, b in zip(Dg[46], Dg[150]))}/{len(ks)}")
+        # sensitivity: average log s and log alpha over regular rows (every 200 steps; the extra row written when the run
+        # stops is excluded, see below) with generation in [41, 51] and [140, 150]
+        def wD(k, lo, hi):
+            A_ = [r for r in lrows(f"{arm}_lg{k}")[:-1] if lo <= float(r["gen"]) <= hi]
+            Z_ = [r for r in lrows(f"g0d{d}_lg{k}")[:-1] if lo <= float(r["gen"]) <= hi]
+            return np.mean([math.log(leff(r)) for r in A_]) - np.mean([math.log(f(r, "etaH")) for r in Z_])
+        W46, W150 = [wD(k, 41, 51) for k in ks], [wD(k, 140, 150.5) for k in ks]
+        say(f"G.post.window.D46/D150[{tag},{d}]", [round(float(np.mean(W46)), 3), round(float(np.mean(W150)), 3)])
+        say(f"G.post.window.|D46|-|D150|[{tag},{d}]", lboot([abs(a) - abs(b) for a, b in zip(W46, W150)]))
+        # the run writes one extra "shutdown" row when it stops (j2live.py), at an arbitrary step; regular rows are written
+        # every 200 steps. Readouts that avoid the shutdown row:
+        Wt46 = [wD(k, 46, 56) for k in ks]
+        say(f"G.post.window_trailing46-56/140-150.|D46|-|D150|[{tag},{d}]", lboot([abs(a) - abs(b) for a, b in zip(Wt46, W150)]))
+
+        def lastreg(run):
+            return lrows(run)[-2]
+        DR = [math.log(leff(lastreg(f"{arm}_lg{k}"))) - math.log(f(lastreg(f"g0d{d}_lg{k}"), "etaH")) for k in ks]
+        say(f"G.post.lastregular.D[{tag},{d}]", lboot(DR))
+        say(f"G.post.lastregular.|D46|-|D|[{tag},{d}]", lboot([abs(a) - abs(b) for a, b in zip(Dg[46], DR)]))
+        _ph = {p_: [f(r, "nov") for k in ks for r in lrows(f"{arm}_lg{k}")[:-1] if float(r["gen"]) > 30 and int(r["t"]) % 150 == p_]
+               for p_ in (0, 50, 100)}
+        say(f"G.post.nov_regular_rows_by_t%150=0/50/100[{tag},{d}]", [round(float(np.mean(_ph[p_])), 3) for p_ in (0, 50, 100)])
+        say(f"G.post.shutdown_row_nov_excess[{tag},{d}]", round(float(np.mean([f(lrows(f'{arm}_lg{k}')[-1], 'nov') - np.mean(
+            [f(r, 'nov') for r in lrows(f'{arm}_lg{k}')[-6:-1]]) for k in ks])), 3))
+
+        # slope of D per 50 generations over regular rows with generation 100-150 (per seed OLS, then bootstrap)
+        def slopeD(k):
+            A_ = {r["t"]: r for r in lrows(f"{arm}_lg{k}")[:-1]}; Z_ = {r["t"]: r for r in lrows(f"g0d{d}_lg{k}")[:-1]}
+            # arms are not step-aligned in generation; pair each K4 row with the K0 row nearest in generation
+            zg = np.array([float(r["gen"]) for r in Z_.values()]); zl = np.array([math.log(f(r, "etaH")) for r in Z_.values()])
+            xs, ys = [], []
+            for r in A_.values():
+                g = float(r["gen"])
+                if 100 <= g <= 150:
+                    xs.append(g); ys.append(math.log(leff(r)) - zl[np.argmin(abs(zg - g))])
+            return float(np.polyfit(xs, ys, 1)[0]) * 50
+        say(f"G.post.D_slope_per50gen_100to150[{tag},{d}]", lboot([slopeD(k) for k in ks]))
+    say(f"G.post.gap_K0-K4_gen46[{d}]", lboot([la(f"g0d{d}_lg{k}", 46) - la(f"g4d{d}_lg{k}", 46) for k in ks]))
+    say(f"G.post.dlog_alpha_K0_gen46/150[{d}]", [round(float(np.mean([la(f'g0d{d}_lg{k}', g) for k in ks])), 3) for g in (46, 150)])
+    say(f"G.post.dlog_alpha_K0_gen100to150[{d}]", lboot([la(f"g0d{d}_lg{k}", 150) - la(f"g0d{d}_lg{k}", 100) for k in ks]))
+    say(f"G.post.gap_change_gen100to150[{d}]", lboot([(la(f"g0d{d}_lg{k}", 150) - la(f"g4d{d}_lg{k}", 150))
+                                                      - (la(f"g0d{d}_lg{k}", 100) - la(f"g4d{d}_lg{k}", 100)) for k in ks]))
+    say(f"G.post.gap_change_gen46to100[{d}]", lboot([(la(f"g0d{d}_lg{k}", 100) - la(f"g4d{d}_lg{k}", 100))
+                                                     - (la(f"g0d{d}_lg{k}", 46) - la(f"g4d{d}_lg{k}", 46)) for k in ks]))
+    say(f"G.post.dlog_alpha_K4costed_gen46/90/150[{d}]", [round(float(np.mean([la(f'g4d{d}ckn_lg{k}', g) for k in ks])), 3) for g in (46, 90, 150)])
+    # identity: arms of a tag share founders, so D(g) = log(1 + 4 n(g)) - gap(g) up to rounding; the fixed-step account
+    # predicts gap -> log(1 + 4 n). n here: mean over regular rows with generation 100-150 in the uncosted K = 4 arm
+    _n = float(np.mean([f(r, "nov") for k in ks for r in lrows(f"g4d{d}_lg{k}")[:-1] if float(r["gen"]) >= 100]))
+    say(f"G.post.nov_regular_gen100-150[uncosted,{d}]", round(_n, 3))
+    say(f"G.post.null_target_gap=log(1+4n)[{d}]", round(math.log(1 + 4 * _n), 3))
+_lm =[json.load(open(os.path.join(D, r, "config.json")))["minutes"] for r in sorted(os.listdir(D)) if "_lg" in r and done(r)]
+say("G.run_minutes_p5/p50/p95", [round(float(x), 1) for x in np.percentile(_lm, [5, 50, 95])])
+say("G.run_minutes_min/max", [round(float(min(_lm)), 1), round(float(max(_lm)), 1)])
+say("G.post.D150_zero_needs_n[S/M]", [round((math.exp(OUT["G.LR1.gap_K0-K4_gen150[S]"][0]) - 1) / 4, 3), round((math.exp(OUT["G.LR1.gap_K0-K4_gen150[M]"][0]) - 1) / 4, 3)])
 json.dump(OUT, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "numbers.json"), "w"), indent=1)

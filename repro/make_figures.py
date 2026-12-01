@@ -136,4 +136,46 @@ ax.set_title("(b) generation time by delay", fontsize=9, color=INK)
 ax.legend(frameon=False, fontsize=7.5, loc="lower left")
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "fig4_controls.png"), dpi=200)
+# Figure 5 (addendum v2): 150-generation long runs, read from data/ (10 seeds per delay; band = mean +/- t(0.975, 9) SE,
+# pointwise). Regular log rows only: the extra row written when a run stops is dropped (its n is biased, see paper section 9)
+import csv, math
+import numpy as np
+DD = os.path.join(H, "data")
+GG = np.arange(0, 148.5, 2.0)
+
+
+def traj(run):  # (generation, log mean(eta*H) / founders, log s) per logged row, interpolated onto GG
+    R_ = [r for r in csv.DictReader(open(os.path.join(DD, run, "log.csv"))) if r["H"] != "" and r["gen"] != ""][:-1]
+    g = np.array([float(r["gen"]) for r in R_]); a = np.array([float(r["etaH"]) for r in R_])
+    s = a * (1 + np.array([float(r["K"]) * float(r["nov"]) for r in R_]))
+    return np.interp(GG, g, np.log(a / a[0])), np.interp(GG, g, np.log(s)), np.interp(GG, g, np.log(a))
+
+
+def band(ax, Y, col, lab, ls="-"):
+    Y = np.asarray(Y); m, se = Y.mean(0), Y.std(0, ddof=1) / math.sqrt(len(Y))
+    ax.fill_between(GG, m - 2.262 * se, m + 2.262 * se, color=col, alpha=0.18, lw=0)
+    ax.plot(GG, m, color=col, lw=2, ls=ls, label=lab)
+
+
+fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.4), sharex=True)
+for c, d in enumerate(("S", "M")):
+    T = {a: [traj(f"{a}_lg{k}") for k in range(10)] for a in (f"g0d{d}", f"g4d{d}", f"g4d{d}ckn")}
+    ax = axs[0, c]; zero(ax)
+    band(ax, [t[0] for t in T[f"g0d{d}"]], KCOL[0], "K = 0")
+    band(ax, [t[0] for t in T[f"g4d{d}"]], KCOL[4], "K = 4")
+    band(ax, [t[0] for t in T[f"g4d{d}ckn"]], "#eb6834", "K = 4, one-shot step costed (C1)", ls="--")
+    ax.set_title(f"({'ab'[c]}) Δlog(η·H) from founders, delay {DLAB[d]}", fontsize=9, color=INK)
+    ax = axs[1, c]; zero(ax)
+    band(ax, [u[1] - z[2] for u, z in zip(T[f"g4d{d}"], T[f"g0d{d}"])], KCOL[4], "K = 4")
+    band(ax, [u[1] - z[2] for u, z in zip(T[f"g4d{d}ckn"], T[f"g0d{d}"])], "#eb6834", "K = 4 costed (C1)", ls="--")
+    ax.set_title(f"({'cd'[c]}) D = log s(K = 4) − log α(K = 0), delay {DLAB[d]}", fontsize=9, color=INK)
+    ax.set_xlabel("generation")
+    for a_ in axs[:, c]:
+        a_.axvline(46, color=INK2, lw=0.8, ls=":")
+axs[0, 0].set_ylim(-0.6, 0.95); axs[0, 1].set_ylim(-0.6, 0.95); axs[1, 0].set_ylim(-0.1, 1.7); axs[1, 1].set_ylim(-0.1, 1.7)
+axs[0, 0].text(47, 0.88, "gen 46 (main grid)", fontsize=7, color=INK2, va="top")
+axs[0, 0].legend(frameon=False, fontsize=7, loc="lower left")
+axs[1, 0].legend(frameon=False, fontsize=7, loc="upper right")
+fig.tight_layout()
+fig.savefig(os.path.join(OUT, "fig5_longrun.png"), dpi=200)
 print("figures written to", os.path.abspath(OUT))

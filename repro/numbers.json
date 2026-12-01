@@ -763,5 +763,400 @@
   0.019
  ],
  "A.steps_per_gen_K4/K0[M]": 1.112,
- "F.C2.usable_seeds_total": 136
+ "F.C2.usable_seeds_total": 136,
+ "G.n_seeds[S]": 10,
+ "G.gen_reached_min[S]": 150.0,
+ "G.LR1.gap_K0-K4_gen150[S]": [
+  0.697,
+  0.655,
+  0.738,
+  10
+ ],
+ "G.D46[uncosted,S]": [
+  0.609,
+  0.567,
+  0.648,
+  10
+ ],
+ "G.D150[uncosted,S]": [
+  0.504,
+  0.438,
+  0.574,
+  10
+ ],
+ "G.LR2/4.|D46|-|D150|[uncosted,S]": [
+  0.105,
+  0.01,
+  0.196,
+  10
+ ],
+ "G.post.D_at_gen46/75/100/125/150[uncosted,S]": [
+  0.609,
+  0.537,
+  0.489,
+  0.468,
+  0.504
+ ],
+ "G.post.nov_at_gen46/150[uncosted,S]": [
+  0.516,
+  0.586
+ ],
+ "G.post.dlog_alpha_gen46/150[uncosted,S]": [
+  0.086,
+  0.039
+ ],
+ "G.post.D_shrinks_46to150[uncosted,S]": "8/10",
+ "G.post.window.D46/D150[uncosted,S]": [
+  0.607,
+  0.443
+ ],
+ "G.post.window.|D46|-|D150|[uncosted,S]": [
+  0.164,
+  0.097,
+  0.223,
+  10
+ ],
+ "G.post.window_trailing46-56/140-150.|D46|-|D150|[uncosted,S]": [
+  0.136,
+  0.07,
+  0.196,
+  10
+ ],
+ "G.post.lastregular.D[uncosted,S]": [
+  0.446,
+  0.409,
+  0.484,
+  10
+ ],
+ "G.post.lastregular.|D46|-|D|[uncosted,S]": [
+  0.163,
+  0.099,
+  0.228,
+  10
+ ],
+ "G.post.nov_regular_rows_by_t%150=0/50/100[uncosted,S]": [
+  0.53,
+  0.527,
+  0.53
+ ],
+ "G.post.shutdown_row_nov_excess[uncosted,S]": 0.05,
+ "G.post.D_slope_per50gen_100to150[uncosted,S]": [
+  -0.062,
+  -0.141,
+  0.008,
+  10
+ ],
+ "G.D46[costed,S]": [
+  0.36,
+  0.321,
+  0.401,
+  10
+ ],
+ "G.D150[costed,S]": [
+  0.185,
+  0.133,
+  0.241,
+  10
+ ],
+ "G.LR2/4.|D46|-|D150|[costed,S]": [
+  0.174,
+  0.114,
+  0.231,
+  10
+ ],
+ "G.post.D_at_gen46/75/100/125/150[costed,S]": [
+  0.36,
+  0.254,
+  0.187,
+  0.17,
+  0.185
+ ],
+ "G.post.nov_at_gen46/150[costed,S]": [
+  0.514,
+  0.564
+ ],
+ "G.post.dlog_alpha_gen46/150[costed,S]": [
+  -0.161,
+  -0.256
+ ],
+ "G.post.D_shrinks_46to150[costed,S]": "9/10",
+ "G.post.window.D46/D150[costed,S]": [
+  0.363,
+  0.161
+ ],
+ "G.post.window.|D46|-|D150|[costed,S]": [
+  0.202,
+  0.161,
+  0.238,
+  10
+ ],
+ "G.post.window_trailing46-56/140-150.|D46|-|D150|[costed,S]": [
+  0.168,
+  0.123,
+  0.209,
+  10
+ ],
+ "G.post.lastregular.D[costed,S]": [
+  0.156,
+  0.119,
+  0.195,
+  10
+ ],
+ "G.post.lastregular.|D46|-|D|[costed,S]": [
+  0.204,
+  0.172,
+  0.239,
+  10
+ ],
+ "G.post.nov_regular_rows_by_t%150=0/50/100[costed,S]": [
+  0.531,
+  0.527,
+  0.53
+ ],
+ "G.post.shutdown_row_nov_excess[costed,S]": 0.026,
+ "G.post.D_slope_per50gen_100to150[costed,S]": [
+  -0.018,
+  -0.073,
+  0.041,
+  10
+ ],
+ "G.post.gap_K0-K4_gen46[S]": [
+  0.51,
+  0.473,
+  0.55,
+  10
+ ],
+ "G.post.dlog_alpha_K0_gen46/150[S]": [
+  0.596,
+  0.737
+ ],
+ "G.post.dlog_alpha_K0_gen100to150[S]": [
+  0.035,
+  -0.013,
+  0.068,
+  10
+ ],
+ "G.post.gap_change_gen100to150[S]": [
+  0.049,
+  -0.007,
+  0.11,
+  10
+ ],
+ "G.post.gap_change_gen46to100[S]": [
+  0.138,
+  0.083,
+  0.185,
+  10
+ ],
+ "G.post.dlog_alpha_K4costed_gen46/90/150[S]": [
+  -0.161,
+  -0.244,
+  -0.256
+ ],
+ "G.post.nov_regular_gen100-150[uncosted,S]": 0.535,
+ "G.post.null_target_gap=log(1+4n)[S]": 1.145,
+ "G.n_seeds[M]": 10,
+ "G.gen_reached_min[M]": 150.0,
+ "G.LR1.gap_K0-K4_gen150[M]": [
+  0.511,
+  0.425,
+  0.584,
+  10
+ ],
+ "G.D46[uncosted,M]": [
+  0.854,
+  0.794,
+  0.919,
+  10
+ ],
+ "G.D150[uncosted,M]": [
+  0.796,
+  0.721,
+  0.873,
+  10
+ ],
+ "G.LR2/4.|D46|-|D150|[uncosted,M]": [
+  0.058,
+  -0.06,
+  0.169,
+  10
+ ],
+ "G.post.D_at_gen46/75/100/125/150[uncosted,M]": [
+  0.854,
+  0.827,
+  0.804,
+  0.758,
+  0.796
+ ],
+ "G.post.nov_at_gen46/150[uncosted,M]": [
+  0.623,
+  0.677
+ ],
+ "G.post.dlog_alpha_gen46/150[uncosted,M]": [
+  -0.014,
+  -0.019
+ ],
+ "G.post.D_shrinks_46to150[uncosted,M]": "6/10",
+ "G.post.window.D46/D150[uncosted,M]": [
+  0.865,
+  0.778
+ ],
+ "G.post.window.|D46|-|D150|[uncosted,M]": [
+  0.087,
+  0.012,
+  0.161,
+  10
+ ],
+ "G.post.window_trailing46-56/140-150.|D46|-|D150|[uncosted,M]": [
+  0.077,
+  -0.009,
+  0.16,
+  10
+ ],
+ "G.post.lastregular.D[uncosted,M]": [
+  0.769,
+  0.703,
+  0.845,
+  10
+ ],
+ "G.post.lastregular.|D46|-|D|[uncosted,M]": [
+  0.085,
+  -0.012,
+  0.171,
+  10
+ ],
+ "G.post.nov_regular_rows_by_t%150=0/50/100[uncosted,M]": [
+  0.63,
+  0.645,
+  0.636
+ ],
+ "G.post.shutdown_row_nov_excess[uncosted,M]": 0.038,
+ "G.post.D_slope_per50gen_100to150[uncosted,M]": [
+  -0.033,
+  -0.115,
+  0.068,
+  10
+ ],
+ "G.D46[costed,M]": [
+  0.613,
+  0.522,
+  0.702,
+  10
+ ],
+ "G.D150[costed,M]": [
+  0.371,
+  0.313,
+  0.429,
+  10
+ ],
+ "G.LR2/4.|D46|-|D150|[costed,M]": [
+  0.242,
+  0.125,
+  0.343,
+  10
+ ],
+ "G.post.D_at_gen46/75/100/125/150[costed,M]": [
+  0.613,
+  0.437,
+  0.4,
+  0.409,
+  0.371
+ ],
+ "G.post.nov_at_gen46/150[costed,M]": [
+  0.62,
+  0.644
+ ],
+ "G.post.dlog_alpha_gen46/150[costed,M]": [
+  -0.251,
+  -0.411
+ ],
+ "G.post.D_shrinks_46to150[costed,M]": "9/10",
+ "G.post.window.D46/D150[costed,M]": [
+  0.638,
+  0.407
+ ],
+ "G.post.window.|D46|-|D150|[costed,M]": [
+  0.231,
+  0.139,
+  0.325,
+  10
+ ],
+ "G.post.window_trailing46-56/140-150.|D46|-|D150|[costed,M]": [
+  0.172,
+  0.085,
+  0.264,
+  10
+ ],
+ "G.post.lastregular.D[costed,M]": [
+  0.381,
+  0.322,
+  0.436,
+  10
+ ],
+ "G.post.lastregular.|D46|-|D|[costed,M]": [
+  0.232,
+  0.126,
+  0.327,
+  10
+ ],
+ "G.post.nov_regular_rows_by_t%150=0/50/100[costed,M]": [
+  0.626,
+  0.643,
+  0.633
+ ],
+ "G.post.shutdown_row_nov_excess[costed,M]": 0.005,
+ "G.post.D_slope_per50gen_100to150[costed,M]": [
+  -0.033,
+  -0.163,
+  0.089,
+  10
+ ],
+ "G.post.gap_K0-K4_gen46[M]": [
+  0.396,
+  0.326,
+  0.459,
+  10
+ ],
+ "G.post.dlog_alpha_K0_gen46/150[M]": [
+  0.383,
+  0.492
+ ],
+ "G.post.dlog_alpha_K0_gen100to150[M]": [
+  0.015,
+  -0.053,
+  0.072,
+  10
+ ],
+ "G.post.gap_change_gen100to150[M]": [
+  0.047,
+  -0.089,
+  0.151,
+  10
+ ],
+ "G.post.gap_change_gen46to100[M]": [
+  0.067,
+  -0.003,
+  0.146,
+  10
+ ],
+ "G.post.dlog_alpha_K4costed_gen46/90/150[M]": [
+  -0.251,
+  -0.415,
+  -0.411
+ ],
+ "G.post.nov_regular_gen100-150[uncosted,M]": 0.641,
+ "G.post.null_target_gap=log(1+4n)[M]": 1.27,
+ "G.run_minutes_p5/p50/p95": [
+  29.4,
+  45.3,
+  66.6
+ ],
+ "G.run_minutes_min/max": [
+  21.9,
+  71.7
+ ],
+ "G.post.D150_zero_needs_n[S/M]": [
+  0.252,
+  0.167
+ ]
 }
